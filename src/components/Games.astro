@@ -1,0 +1,101 @@
+---
+import PageTitle from './PageTitle.astro';
+// The games shelf and stage. Everything is driven by the `games` registry in
+// src/content/site.json. Each game has a folder in ./games/<id>/ holding a
+// Poster.astro (hosted games) or Game.astro (native games), plus an optional
+// Thumb.astro for the shelf.
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import '../styles/games.css';
+import { site } from '../lib/site';
+import HostedGame from './games/HostedGame.astro';
+
+type Mod = { default: AstroComponentFactory };
+const posters = import.meta.glob<Mod>('./games/*/Poster.astro', { eager: true });
+const natives = import.meta.glob<Mod>('./games/*/Game.astro', { eager: true });
+const thumbs = import.meta.glob<Mod>('./games/*/Thumb.astro', { eager: true });
+const part = (map: Record<string, Mod>, id: string, file: string) =>
+  map[`./games/${id}/${file}.astro`]?.default;
+
+const games = site.games.map((game) => {
+  const body = game.kind === 'hosted' ? part(posters, game.id, 'Poster') : part(natives, game.id, 'Game');
+  if (!body) {
+    throw new Error(
+      `Game "${game.id}" needs src/components/games/${game.id}/${game.kind === 'hosted' ? 'Poster' : 'Game'}.astro`,
+    );
+  }
+  return { game, Body: body, Thumb: part(thumbs, game.id, 'Thumb') };
+});
+
+const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const count = games.length === 1 ? 'It plays' : `All ${words[games.length] ?? games.length} play`;
+const initials = (title: string) =>
+  title
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+---
+
+<section id="games" class="sec sec-nardo" aria-labelledby="h-games">
+  <div class="wrap">
+    <div class="games-head">
+      <PageTitle page="games" id="h-games">
+        Games
+      </PageTitle>
+      <p class="intro">Games I built for game nights and slow afternoons. {count} right here.</p>
+    </div>
+    <div class="arcade">
+      <div class="shelf" role="tablist" aria-label="Games" aria-orientation="vertical">
+        {games.map(({ game, Thumb }, i) => (
+          <button
+            class="tab"
+            role="tab"
+            type="button"
+            id={`tab-${game.id}`}
+            aria-controls={`panel-${game.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {Thumb ? (
+              <Thumb />
+            ) : (
+              <span class="thumb thumb-initials" aria-hidden="true">
+                {initials(game.title)}
+              </span>
+            )}
+            <span>
+              <span class="tab-title">{game.title}</span>
+              <span class="tab-meta">{game.meta}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <div class="stage">
+        {games.map(({ game, Body }, i) =>
+          game.kind === 'hosted' ? (
+            <HostedGame game={game} hidden={i !== 0}>
+              <Body game={game} />
+            </HostedGame>
+          ) : (
+            <div
+              class="panel"
+              id={`panel-${game.id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${game.id}`}
+              data-native={game.id}
+              hidden={i !== 0}
+            >
+              <Body game={game} />
+            </div>
+          ),
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/tabs.ts';
+  import '../scripts/hosted-game.ts';
+</script>

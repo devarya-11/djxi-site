@@ -1,0 +1,128 @@
+/* Hidden unless the head script chose to play it. */
+.entrance {
+  display: none;
+}
+.enter .entrance {
+  --ent-split: 1s;
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+.ent-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--gun-deep);
+  animation: ent-part 0.85s cubic-bezier(0.76, 0, 0.24, 1) var(--ent-split) forwards;
+}
+.ent-top {
+  top: 0;
+  --to: -100%;
+}
+.ent-bot {
+  bottom: 0;
+  --to: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+@keyframes ent-part {
+  to {
+    transform: translateY(var(--to));
+  }
+}
+.ent-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  color: #fff;
+  animation: ent-leave 0.45s ease-in calc(var(--ent-split) - 0.12s) forwards;
+}
+@keyframes ent-leave {
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+.ent-mark {
+  display: flex;
+  font-size: clamp(3.5rem, 11vw, 6.5rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+.ent-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.06em;
+}
+.ent-dj,
+.ent-xi {
+  display: block;
+  transform: translateY(110%);
+  animation: ent-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s forwards;
+}
+.ent-xi {
+  color: var(--gold);
+  animation-delay: 0.16s;
+}
+@keyframes ent-rise {
+  to {
+    transform: none;
+  }
+}
+.ent-meter {
+  display: grid;
+  grid-template-columns: clamp(140px, 22vw, 220px) auto;
+  align-items: center;
+  gap: 14px;
+}
+.ent-line {
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: ent-fill 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+@keyframes ent-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+.ent-count {
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--nardo-pale);
+  min-width: 2ch;
+}
+/* Skipped: a quick fade instead of the rest of the sequence. */
+.entrance.out {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* The hero name waits for the curtain. The lede and buttons don't: they fade
+   in underneath from the first frame, so the page's LCP isn't held back. */
+.js.enter .hero.ready .fit {
+  transition-delay: 1.02s;
+}
+.js.enter .hero.ready .l2 .fit {
+  transition-delay: 1.11s;
+}
+
+html.ent-skip .hero .fit {
+  transform: none !important;
+  transition: transform 0.35s var(--ease) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter .entrance {
+    display: none;
+  }
+}

@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PullQuote from '../../components/PullQuote.astro';
+import { getPublishedPosts, formatDate, type Post } from '../../lib/posts';
+import '../../styles/article.css';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { title, category, excerpt, readMinutes, date } = post.data;
+const { Content } = await render(post);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = `/og/room/${post.id}.png`;
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: excerpt,
+  articleSection: category,
+  datePublished: date?.toISOString(),
+  author: { '@type': 'Person', name: 'Devarya Jhunjhunwala', url: new URL('/', Astro.site).href },
+  mainEntityOfPage: url,
+  image: new URL(ogImage, Astro.site).href,
+  inLanguage: 'en-IN',
+};
+---
+
+<Base
+  title={`${title}, Real Madrid Room`}
+  description={excerpt}
+  ogType="article"
+  ogImage={ogImage}
+  jsonLd={[article]}
+>
+  <main id="main" class="article-page">
+    <div class="wrap">
+      <article class="post-article">
+        <p class="r-cat">{category}</p>
+        <h1>{title}</h1>
+        <p class="r-meta">
+          {date && <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>}, {readMinutes}{' '}
+          min read, Devarya Jhunjhunwala
+        </p>
+        <div class="r-body">
+          <Content components={{ PullQuote }} />
+        </div>
+      </article>
+      <p class="back">
+        <a class="btn-sm" href="/room/">
+          Back to the Real Madrid Room
+        </a>
+      </p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .article-page {
+    min-height: 100svh;
+    padding: clamp(112px, 14vw, 160px) 0 clamp(72px, 10vw, 128px);
+    color: #fff;
+    background: radial-gradient(70% 45% at 50% 0%, rgba(0, 82, 159, 0.32), transparent 70%), var(--gun-deep);
+  }
+  .back {
+    margin-top: 56px;
+  }
+</style>

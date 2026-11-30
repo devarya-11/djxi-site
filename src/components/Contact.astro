@@ -1,0 +1,56 @@
+---
+import PageTitle from './PageTitle.astro';
+import { site } from '../lib/site';
+
+const { email, linkedin, cv } = site.contact;
+---
+
+<section id="contact" class="sec sec-nardo contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <PageTitle page="contact" id="h-contact">
+      Let's talk.
+    </PageTitle>
+    <p>Product, growth or sports tech. Email is the quickest way to reach me.</p>
+    <div class="cta">
+      {email && (
+        <a class="btn btn-gold" href={`mailto:${email}`}>
+          Email me
+        </a>
+      )}
+      {linkedin && (
+        <a class="btn btn-line" href={linkedin} target="_blank" rel="noopener">
+          LinkedIn<span class="sr">, opens in a new tab</span>
+        </a>
+      )}
+      {cv && (
+        <a class="btn btn-line" href={cv} target="_blank" rel="noopener">
+          CV (PDF)<span class="sr">, opens in a new tab</span>
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .contact p {
+    font-size: 1.25rem;
+    margin-top: 20px;
+    max-width: 40ch;
+  }
+  .contact .cta {
+    margin-top: 32px;
+  }
+</style>
+<style is:global>
+  .page-contact .contact {
+    min-height: calc(100svh - 120px);
+    display: flex;
+    align-items: flex-end;
+  }
+  .page-contact .contact .ptitle {
+    margin-bottom: 8px;
+  }
+  .page-contact .contact .wrap {
+    padding-bottom: clamp(24px, 4vw, 48px);
+  }
+</style>

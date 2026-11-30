@@ -1,0 +1,328 @@
+---
+import PageTitle from './PageTitle.astro';
+import { getPosts } from '../lib/posts';
+import { site } from '../lib/site';
+
+const posts = await getPosts();
+const { bestXI: xi, channel } = site;
+const hasPicks = xi.players.some((p) => p.name);
+---
+
+<section id="room" class="sec sec-deep room" aria-labelledby="h-room">
+  <div class="wrap">
+    <div class="games-head">
+      <PageTitle page="room" id="h-room">
+        Real Madrid Room
+      </PageTitle>
+      <p class="intro">Where I write about Real Madrid: the XI I'd pick, the tactics, the match takes.</p>
+    </div>
+    <div class="room-grid">
+      <div class="posts">
+        {posts.map(({ id, data: p }, i) => (
+          <article class:list={['post', { lead: i === 0 }]}>
+            <p class="post-cat">{p.category}</p>
+            <h2>
+              {p.draft ? (
+                p.title
+              ) : (
+                <a class="post-open" href={`/room/${id}/`} data-reader>
+                  {p.title}
+                </a>
+              )}
+            </h2>
+            <p>{p.excerpt}</p>
+            <p class="post-meta">{p.draft ? 'Coming soon' : `${p.readMinutes} min read`}</p>
+          </article>
+        ))}
+      </div>
+      <figure class="xi">
+        <div class="xi-head">
+          <h2>{xi.title}</h2>
+          <span>{xi.formation}</span>
+        </div>
+        <div class="pitch" role="img" aria-label={`Pitch showing a ${xi.formation} formation`}>
+          <i class="mid"></i>
+          <i class="circ"></i>
+          <i class="box-t"></i>
+          <i class="box-b"></i>
+          {xi.players.map((pl) => (
+            <div class="player" style={`left:${pl.x}%;top:${pl.y}%`}>
+              <b>{pl.pos}</b>
+              {pl.name && <span>{pl.name}</span>}
+            </div>
+          ))}
+        </div>
+        {(xi.coach || xi.assistant || xi.subs.length > 0) && (
+          <dl class="xi-staff">
+            {xi.coach && (
+              <div>
+                <dt>Manager</dt>
+                <dd>{xi.coach}</dd>
+              </div>
+            )}
+            {xi.assistant && (
+              <div>
+                <dt>Assistant</dt>
+                <dd>{xi.assistant}</dd>
+              </div>
+            )}
+            {xi.subs.length > 0 && (
+              <div>
+                <dt>Subs</dt>
+                <dd>{xi.subs.join(', ')}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+        <figcaption>
+          {hasPicks ? (
+            <>
+              Formation {xi.formation}.{' '}
+              <span class="sr">
+                {xi.players.map((p) => `${p.pos} ${p.name || 'to be picked'}`).join(', ')}.
+              </span>
+            </>
+          ) : (
+            'Picks coming soon.'
+          )}
+        </figcaption>
+      </figure>
+    </div>
+    <aside class="masala" aria-label={`${channel.name} channel`}>
+      <div>
+        <h2>{channel.name}</h2>
+        <p>{channel.blurb}</p>
+      </div>
+      {channel.url && (
+        <a class="btn btn-line" href={channel.url} target="_blank" rel="noopener">
+          Watch the channel<span class="sr">, opens in a new tab</span>
+        </a>
+      )}
+    </aside>
+  </div>
+</section>
+
+<script>
+  import '../scripts/reader.ts';
+</script>
+
+<style is:global>
+  .room {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1500px;
+  }
+  @media (max-width: 900px) {
+    .room {
+      contain-intrinsic-size: auto 2500px;
+    }
+  }
+  .room-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .posts {
+    display: grid;
+    gap: 14px;
+  }
+  .post {
+    position: relative;
+    padding: 22px 24px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .post.lead {
+    padding: 28px;
+    background: linear-gradient(160deg, rgba(0, 82, 159, 0.3), rgba(255, 255, 255, 0.03));
+  }
+  .post-cat {
+    color: var(--gold);
+    font-weight: 650;
+    font-size: 0.9375rem;
+  }
+  .post h2 {
+    font-size: 1.375rem;
+    font-weight: 750;
+    margin-top: 6px;
+    letter-spacing: -0.015em;
+  }
+  .post.lead h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-stretch: 110%;
+    font-weight: 800;
+  }
+  .post p {
+    color: var(--nardo-pale);
+    margin-top: 8px;
+  }
+  .post .post-meta {
+    font-size: 0.875rem;
+    color: var(--nardo-dim);
+    margin-top: 12px;
+  }
+  .post-open {
+    text-decoration: none;
+    border-radius: 6px;
+  }
+  /* The title link stretches over the whole card, so the card is the
+     touch target, not a 23px line of text. */
+  .post-open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  .post:has(.post-open:hover) {
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  .post-open:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 4px;
+  }
+  .xi {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.18);
+  }
+  .xi-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+  .xi-head h2 {
+    font-size: 1.125rem;
+    font-weight: 750;
+  }
+  .xi-head span {
+    color: var(--gold);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pitch {
+    position: relative;
+    aspect-ratio: 1;
+    background: repeating-linear-gradient(180deg, #14281d 0 10%, #173021 10% 20%);
+  }
+  .pitch i {
+    position: absolute;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .pitch .mid {
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-width: 1.5px 0 0;
+  }
+  .pitch .circ {
+    left: 50%;
+    top: 50%;
+    width: 26%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .pitch .box-t {
+    left: 24%;
+    right: 24%;
+    top: 0;
+    height: 15%;
+    border-top: 0;
+  }
+  .pitch .box-b {
+    left: 24%;
+    right: 24%;
+    bottom: 0;
+    height: 15%;
+    border-bottom: 0;
+  }
+  .player {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: 68px;
+    text-align: center;
+  }
+  .player b {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--gun-deep);
+  }
+  .player span {
+    font-size: 0.75rem;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .xi-staff {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 10px 18px;
+    margin: 0;
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .xi-staff dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .xi-staff dd {
+    margin: 2px 0 0;
+    color: #fff;
+    font-size: 0.9375rem;
+  }
+  .xi figcaption {
+    padding: 12px 18px;
+    color: var(--nardo-dim);
+    font-size: 0.875rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .masala {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .masala h2 {
+    font-size: 1.25rem;
+    font-weight: 750;
+  }
+  .masala p {
+    color: var(--nardo-pale);
+    margin-top: 4px;
+  }
+  @media (max-width: 900px) {
+    .room-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .post,
+    .masala,
+    .xi {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+</style>

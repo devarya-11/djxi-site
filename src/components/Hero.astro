@@ -1,0 +1,93 @@
+---
+import '../styles/hero.css';
+import { site } from '../lib/site';
+
+const { email } = site.contact;
+---
+
+<header class="hero" id="top">
+  <canvas class="hero-gl" aria-hidden="true"></canvas>
+  <div class="egg" id="egg">
+    <div class="egg-goal" id="eggGoal" aria-hidden="true" hidden>
+      <svg width="58" height="42" viewBox="0 0 58 42">
+        <rect
+          x="2"
+          y="2"
+          width="54"
+          height="38"
+          fill="none"
+          stroke="#FEBE10"
+          stroke-width="2"
+          opacity=".9"
+        ></rect>
+        <g stroke="#FEBE10" stroke-width=".6" opacity=".45">
+          <path d="M13 2v38M24 2v38M35 2v38M46 2v38M2 13h54M2 26h54"></path>
+        </g>
+      </svg>
+    </div>
+    <button class="egg-ball" id="eggBall" type="button" aria-label="Kick the XI ball into the goal" hidden>
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" fill="#fff"></circle>
+        <circle cx="18" cy="18" r="16" fill="none" stroke="#1B232A" stroke-width=".6"></circle>
+        <text
+          x="18"
+          y="22"
+          font-family="Archivo,Arial,sans-serif"
+          font-size="11"
+          font-weight="900"
+          fill="#1B232A"
+          text-anchor="middle"
+        >
+          XI
+        </text>
+      </svg>
+    </button>
+    <div class="egg-tally" id="eggTally" aria-hidden="true"></div>
+  </div>
+  <div class="hero-in">
+    <h1 class="name">
+      <span class="line l1">
+        <span class="fit">Devarya</span>
+      </span>{' '}
+      <span class="line l2">
+        <span class="fit">Jhunjhunwala</span>
+      </span>
+    </h1>
+    <div class="hero-foot">
+      <p class="lede">
+        Product and growth lead in Mumbai. I work on why people act, stay and come back, from the product plan
+        down to the code.
+      </p>
+      <div class="cta">
+        <a class="btn btn-gold" href="/projects/">
+          See projects
+        </a>
+        {email && (
+          <a class="btn btn-line" href={`mailto:${email}`}>
+            Email me
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../scripts/hero-fit.ts';
+  import '../scripts/egg.ts';
+
+  // The shader is a separate chunk, started once the page has loaded and the
+  // main thread is idle, so it stays out of the critical first seconds.
+  const shader = () => import('../scripts/hero-shader.ts');
+  const idle = () =>
+    'requestIdleCallback' in window
+      ? requestIdleCallback(shader, { timeout: 2000 })
+      : setTimeout(shader, 200);
+  // During the tunnel walk-out, hold it until the flare clears.
+  const begin = () =>
+    document.documentElement.classList.contains('walkout-on')
+      ? addEventListener('djxi:intro-done', idle, { once: true })
+      : idle();
+  if (document.readyState === 'complete') begin();
+  else addEventListener('load', begin, { once: true });
+</script>

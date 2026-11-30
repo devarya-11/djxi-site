@@ -1,0 +1,42 @@
+---
+// Shell for a hosted game: the poster (passed in as the slot) and the live
+// view with its toolbar. hosted-game.ts does the rest.
+import type { HostedGame } from '../../lib/site';
+
+interface Props {
+  game: HostedGame;
+  hidden: boolean;
+}
+const { game, hidden } = Astro.props;
+---
+
+<div
+  class="panel"
+  id={`panel-${game.id}`}
+  role="tabpanel"
+  aria-labelledby={`tab-${game.id}`}
+  tabindex="0"
+  data-hosted={game.id}
+  data-src={game.src}
+  data-title={game.title}
+  hidden={hidden}
+>
+  <slot />
+  <div class="go-live" data-live hidden>
+    <div class="bar">
+      <p class="bar-status" data-status role="status"></p>
+      <div class="bar-tools">
+        <button class="btn-sm" type="button" data-full hidden>
+          Full screen
+        </button>
+        <a class="btn-sm" href={game.src} target="_blank" rel="noopener">
+          New tab<span class="sr">, {game.title}</span>
+        </a>
+        <button class="btn-sm" type="button" data-stop>
+          Close game
+        </button>
+      </div>
+    </div>
+    <div class="frame" data-frame></div>
+  </div>
+</div>

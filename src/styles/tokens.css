@@ -1,0 +1,22 @@
+:root {
+  --nardo: #6e7174;
+  --nardo-deep: #5c5f62;
+  --nardo-pale: #cbced0;
+  --nardo-dim: #aeb3b7;
+  --gun: #28323a;
+  --gun-deep: #1b232a;
+  --gun-soft: #36424b;
+  --white: #ffffff;
+  --paper: #f2f3f4;
+  --ink: #1b2127;
+  --ink-2: #3a434a;
+  --rule: #dee0e2;
+  --royal: #00529f;
+  --gold: #febe10;
+  --gold-ink: #6b4e00;
+
+  --sans: 'Archivo', 'Archivo Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --read: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  --gutter: clamp(20px, 4vw, 40px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -1,0 +1,317 @@
+.arcade {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.shelf {
+  display: grid;
+  gap: 10px;
+  position: sticky;
+  top: 84px;
+}
+.tab {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 78px;
+  padding: 10px 14px 10px 10px;
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(27, 35, 42, 0.3);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.12s var(--ease);
+}
+.tab:hover {
+  background: rgba(27, 35, 42, 0.5);
+}
+.tab:active {
+  transform: scale(0.98);
+}
+.tab[aria-selected='true'] {
+  background: var(--gun-deep);
+  border-color: var(--gold);
+}
+.thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: #fff6e6;
+  padding: 6px;
+  object-fit: contain;
+}
+.thumb-pk {
+  background: #15281d;
+  padding: 8px;
+}
+.thumb-ucl {
+  padding: 0;
+  background: #000d2e;
+}
+.thumb-initials {
+  display: grid;
+  place-items: center;
+  background: var(--gun);
+  color: var(--gold);
+  font-weight: 850;
+  font-stretch: 115%;
+}
+.tab-title {
+  display: block;
+  font-weight: 750;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.tab-meta {
+  display: block;
+  font-size: 0.875rem;
+  color: #e6e8ea;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.stage {
+  background: var(--gun-deep);
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: 0 30px 60px -30px rgba(10, 14, 18, 0.6);
+  min-width: 0;
+}
+.panel:focus-visible {
+  outline-offset: -3px;
+}
+
+/* hosted game posters */
+.go-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 32px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  min-height: 560px;
+  background: radial-gradient(60% 60% at 28% 45%, rgba(254, 190, 16, 0.12), transparent 70%), #1f2430;
+}
+.fan {
+  position: relative;
+  height: 300px;
+  container-type: inline-size;
+  width: 100%;
+}
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(27cqi, 124px);
+  aspect-ratio: 124 / 162;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  background: #fff8ec;
+  border-radius: 12px;
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform 0.55s var(--ease);
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+  padding: 8%;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.card span {
+  font-family: var(--read);
+  font-weight: 600;
+  font-size: clamp(0.6875rem, 3.2cqi, 0.875rem);
+  line-height: 1.15;
+  color: #1f2430;
+  margin-top: 8%;
+}
+.card:nth-child(3) {
+  z-index: 2;
+  outline: 2px solid #e2b04a;
+}
+.go-poster:hover .card {
+  transform: translate(-50%, -50%) translate(calc(var(--x) * 1.1), calc(var(--y) - 6px))
+    rotate(calc(var(--r) * 1.2));
+}
+.go-title {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-stretch: 118%;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+.go-tag {
+  font-size: 1.1875rem;
+  color: #fff;
+  margin-top: 10px;
+}
+.go-body {
+  color: var(--nardo-pale);
+  margin-top: 14px;
+  max-width: 44ch;
+}
+.go-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+[data-play] {
+  display: none;
+}
+.js [data-play] {
+  display: inline-flex;
+}
+.go-note {
+  font-size: 0.9375rem;
+  color: var(--nardo-dim);
+  margin-top: 14px;
+}
+.go-err {
+  margin-top: 14px;
+  color: #ffb3bf;
+  font-weight: 600;
+}
+.go-live {
+  display: flex;
+  flex-direction: column;
+  height: clamp(620px, 82vh, 860px);
+}
+
+/* penalty shootout */
+.pk-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(90deg, rgba(0, 82, 159, 0.24), transparent 70%);
+}
+.pk-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+.pk-score {
+  display: flex;
+  gap: 24px;
+}
+.pk-score div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+.pk-score dt {
+  font-size: 0.8125rem;
+  color: var(--nardo-pale);
+}
+.pk-score dd {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+#pk {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 460;
+  touch-action: none;
+  cursor: grab;
+  background: #0f1d16;
+}
+#pk:focus-visible {
+  outline-offset: -4px;
+}
+.pk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9375rem;
+  color: var(--nardo-pale);
+}
+.pk-call {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .arcade {
+    grid-template-columns: 1fr;
+  }
+  .shelf {
+    position: static;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(250px, 1fr);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+  .tab {
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 720px) {
+  .go-poster {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .fan {
+    height: 240px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .go-poster:hover .card,
+  .tab {
+    transition: none;
+  }
+  .tab:active {
+    transform: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .tab {
+    border-color: #fff;
+  }
+}
+.pk-sound {
+  gap: 8px;
+}
+.pk-sound .on,
+.pk-sound[aria-pressed='true'] .off {
+  display: none;
+}
+.pk-sound[aria-pressed='true'] .on {
+  display: inline;
+}
+.pk-sound[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Card labels switch to Newsreader once the fan nears the viewport (see
+   going-once/Poster.astro), so the font stays out of the first load. Until
+   then they use the metric-matched Georgia fallback. */
+.js .fan:not(.near) .card span {
+  font-family: 'Newsreader Fallback', Georgia, serif;
+}

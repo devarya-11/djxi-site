@@ -1,0 +1,55 @@
+---
+// Native canvas game. src/scripts/penalty.ts loads the first time this tab
+// is opened.
+---
+
+<div class="pk-top">
+  <h2 class="pk-title">Penalty shootout</h2>
+  <dl class="pk-score">
+    <div>
+      <dt>Goals</dt>
+      <dd id="pkGoals">0</dd>
+    </div>
+    <div>
+      <dt>Streak</dt>
+      <dd id="pkStreak">0</dd>
+    </div>
+    <div>
+      <dt>Best</dt>
+      <dd id="pkBest">0</dd>
+    </div>
+  </dl>
+  <button class="btn-sm pk-sound" type="button" id="pkSound" aria-pressed="false">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"></path>
+      <path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path>
+      <path class="off" d="m16 9 6 6m0-6-6 6"></path>
+    </svg>
+    Sound
+  </button>
+</div>
+<canvas
+  id="pk"
+  width="640"
+  height="460"
+  tabindex="0"
+  role="application"
+  aria-roledescription="game"
+  aria-label="Penalty shootout. Drag back from the ball and let go to shoot. With a keyboard, use the arrow keys to aim and set power, then press Space."
+></canvas>
+<div class="pk-foot">
+  <p>Drag back from the ball and let go. Keyboard: arrows, then Space.</p>
+  <p class="pk-call" id="pkCall" aria-live="polite">
+    Step up and take your shot.
+  </p>
+</div>

@@ -1,0 +1,21 @@
+---
+// The big heading at the top of every inner page, with its index number.
+import { pageNumber, type PageId } from '../lib/pages';
+
+interface Props {
+  page: PageId;
+  id?: string;
+}
+const { page, id } = Astro.props;
+---
+
+<h1 class="ptitle" id={id}>
+  <span class="pnum" aria-hidden="true">
+    {pageNumber(page)}
+  </span>
+  <span class="ptext">
+    <span class="ptext-in">
+      <slot />
+    </span>
+  </span>
+</h1>

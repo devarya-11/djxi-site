@@ -1,0 +1,121 @@
+---
+import PageTitle from './PageTitle.astro';
+import { profile, formatMonth } from '../lib/profile';
+
+const { roles, before, education } = profile.work;
+---
+
+<section id="work" class="sec sec-gun" aria-labelledby="h-work">
+  <div class="wrap">
+    <PageTitle page="work" id="h-work">
+      Work
+    </PageTitle>
+    <ol class="timeline" role="list">
+      {roles.map((r) => (
+        <li class="tl">
+          <p class="tl-when">
+            <time datetime={r.start}>{formatMonth(r.start)}</time> to{' '}
+            {r.end ? <time datetime={r.end}>{formatMonth(r.end)}</time> : 'now'}
+          </p>
+          <div>
+            <h2>{r.title}</h2>
+            <p class="tl-org">{r.org}</p>
+            <p class="tl-desc">{r.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="after">
+      <div>
+        <h2 class="h3">Before that</h2>
+        <p>{before}</p>
+      </div>
+      <div>
+        <h2 class="h3">Education</h2>
+        <ul role="list">
+          {education.map((e) => (
+            <li>
+              <b>{e.school}</b>
+              {e.detail}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .timeline {
+    display: grid;
+  }
+  .tl {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 6px 40px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .tl:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .tl-when {
+    color: var(--gold);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl h2 {
+    font-size: 1.5rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+  }
+  .tl-org {
+    color: var(--nardo-pale);
+    margin-top: 4px;
+  }
+  .tl-desc {
+    color: #e3e6e8;
+    margin-top: 10px;
+    max-width: 60ch;
+  }
+  .after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 48px;
+    margin-top: 56px;
+  }
+  .h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .after p {
+    color: var(--nardo-pale);
+  }
+  .after ul {
+    display: grid;
+    gap: 12px;
+  }
+  .after li {
+    color: var(--nardo-pale);
+  }
+  .after li b {
+    display: block;
+    color: #fff;
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .tl {
+      grid-template-columns: 1fr;
+    }
+    .after {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .tl,
+    .tl:last-child {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+</style>

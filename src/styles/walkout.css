@@ -1,0 +1,88 @@
+/* The walk-out. Hidden unless the head script in Base.astro added html.walkout-on. */
+.walkout,
+button.walkout-skip {
+  display: none;
+}
+html.walkout-on .walkout {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  /* A still of the tunnel's far end, shown until the canvas fades in over it. */
+  background:
+    radial-gradient(
+      10% 9% at 50% 48%,
+      rgba(232, 245, 236, 0.95),
+      rgba(200, 228, 210, 0.55) 55%,
+      transparent 100%
+    ),
+    radial-gradient(38% 34% at 50% 48%, rgba(140, 165, 158, 0.25), transparent 75%),
+    linear-gradient(180deg, #0b0e11, #050608 40%, #0d1013);
+  transition: opacity 0.8s ease;
+}
+html.walkout-on .walkout-skip {
+  display: inline-flex;
+  position: fixed;
+  z-index: 1001;
+  right: var(--gutter);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+html.walkout-lock {
+  overflow: hidden;
+}
+.walkout canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.walkout.drawing canvas {
+  opacity: 1;
+}
+/* The floodlight flare it clears through. Ends on the hero's own grey so the
+   hand-over has no seam. */
+.walkout-flare {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(60% 50% at 50% 38%, #fff 0%, rgba(255, 255, 255, 0.85) 45%, transparent 100%),
+    linear-gradient(180deg, #f4f6f8, #b9bdc1);
+}
+html.walkout-on .walkout.out {
+  opacity: 0;
+  pointer-events: none;
+}
+html.walkout-on .walkout.out ~ .walkout-skip,
+html.walkout-on .walkout.out + .walkout-skip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+html.walkout-on .walkout.fast {
+  transition-duration: 0.35s;
+}
+/* If the script never runs, don't leave anyone in the tunnel. */
+@keyframes walkout-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+html.walkout-on .walkout:not(.live),
+html.walkout-on .walkout:not(.live) ~ .walkout-skip {
+  animation: walkout-failsafe 0.4s ease 2s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.walkout-on .walkout,
+  html.walkout-on .walkout-skip {
+    display: none;
+  }
+}

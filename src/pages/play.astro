@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Games from '../components/Games.astro';
+import Dialogs from '../components/Dialogs.astro';
+---
+
+<Base
+  title="Games, Devarya Jhunjhunwala"
+  description="Browser games built by Devarya Jhunjhunwala, all playable on the page."
+  current="games"
+>
+  <main id="main" class="page page-games">
+    <Games />
+  </main>
+  <Dialogs />
+</Base>

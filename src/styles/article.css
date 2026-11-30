@@ -1,0 +1,71 @@
+/* A Real Madrid Room post, on its own page and inside the reader dialog. */
+.post-article {
+  max-width: 68ch;
+}
+.post-article .r-cat {
+  color: var(--gold);
+  font-weight: 650;
+}
+.post-article h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-stretch: 110%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 10px 0 12px;
+}
+.reader .post-article h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+.post-article .r-meta {
+  color: var(--nardo-dim);
+  font-size: 0.9375rem;
+  margin-bottom: 32px;
+}
+.r-body {
+  font-family: var(--read);
+  font-size: 1.25rem;
+  line-height: 1.75;
+  color: #dde1e4;
+}
+.r-body p + p,
+.r-body p + .pull,
+.r-body .pull + p {
+  margin-top: 1em;
+}
+.r-body > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.5em;
+  line-height: 0.82;
+  font-weight: 600;
+  margin: 0.08em 0.1em 0 0;
+  color: var(--gold);
+}
+.r-body a {
+  color: #fff;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+.r-body h2,
+.r-body h3 {
+  font-family: var(--sans);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  margin: 1.6em 0 0.4em;
+  color: #fff;
+}
+.r-body h2 {
+  font-size: 1.5rem;
+}
+.r-body h3 {
+  font-size: 1.25rem;
+}
+.pull {
+  margin: 1.4em 0;
+  padding: 0.2em 0 0.2em 1em;
+  border-left: 3px solid var(--gold);
+  font-family: var(--read);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.35;
+  color: #fff;
+}

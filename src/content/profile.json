@@ -1,0 +1,60 @@
+{
+  "about": {
+    "lead": "I work where product strategy meets engineering, and I still ship code.",
+    "paragraphs": [
+      "At Netcore Cloud I lead AMP for Email: interactive emails people can browse, book and pay in without leaving the inbox. I run a front-end and back-end team and advise enterprise clients on engagement and deliverability.",
+      "Since February 2026 I've also run product and growth at Atrium Solutions, working directly with the founder on Prashnam's ventures, including prashnam.ai, prashnam.org and NeoMails.",
+      "The thread through all of it is attention: why someone opens, acts and comes back. Sports tech is where I'm taking that next."
+    ],
+    "card": {
+      "role": "Product and growth, Mumbai",
+      "facts": [
+        { "label": "Focus", "value": "Product, growth, lifecycle" },
+        { "label": "Specialty", "value": "AMP for Email" },
+        { "label": "Currently", "value": "Netcore Cloud, Atrium Solutions" },
+        { "label": "Education", "value": "BSc, University of Bath" }
+      ]
+    }
+  },
+  "work": {
+    "roles": [
+      {
+        "title": "Product & Growth Manager",
+        "org": "Atrium Solutions",
+        "start": "2026-02",
+        "end": null,
+        "desc": "Product and growth for Atrium's ventures, Prashnam among them, reporting to the founder."
+      },
+      {
+        "title": "AMP Lead",
+        "org": "Netcore Cloud, Deliverability Expert team, Mumbai",
+        "start": "2022-11",
+        "end": null,
+        "desc": "I own custom AMP HTML for enterprise clients from brief to send, lead a front-end and back-end team, and advise clients on AMP strategy and deliverability."
+      },
+      {
+        "title": "Product & Project Manager",
+        "org": "R.AMP.age, under Prashnam",
+        "start": "2023-04",
+        "end": "2025-12",
+        "desc": "Ran product and delivery for R.AMP.age before moving into the Atrium role."
+      },
+      {
+        "title": "Consulting Intern",
+        "org": "Prashnam",
+        "start": "2022-11",
+        "end": "2023-04",
+        "desc": "My first role with Prashnam. Client consulting that led to the product work."
+      }
+    ],
+    "before": "Finance internships at T. Rowe Price, Motilal Oswal AMC and Barclays. They still shape how I look at markets and products.",
+    "education": [
+      {
+        "school": "University of Bath",
+        "detail": "BSc (Hons) Business, Management and Marketing, 2019 to 2022"
+      },
+      { "school": "Jai Hind College, Mumbai", "detail": "HSC, Commerce" },
+      { "school": "The Cathedral and John Connon School, Mumbai", "detail": "" }
+    ]
+  }
+}

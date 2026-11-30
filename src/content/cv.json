@@ -1,0 +1,123 @@
+{
+  "name": "Devarya Jhunjhunwala",
+  "headline": "Product & Growth Manager · AMP for Email Lead",
+  "location": "Mumbai, India",
+  "updated": "2026-11",
+  "summary": "Product and growth manager with four years in martech. I lead AMP for Email at Netcore Cloud, where revenue grew 300% from FY23–24 to FY24–25, and since February 2026 I also run product and growth for Atrium's ventures, reporting to founder Rajesh Jain. I pair client-facing delivery with hands-on technical depth. Focus: lifecycle marketing, retention, personalisation and CRM.",
+  "highlights": [
+    { "value": "300%", "label": "revenue growth, FY23–24 to FY24–25" },
+    { "value": "1,200+", "label": "AMP email projects delivered" },
+    { "value": "150+", "label": "clients worldwide" },
+    { "value": "6", "label": "regions, from India to North America" }
+  ],
+  "roles": [
+    {
+      "title": "Product & Growth Manager",
+      "org": "Atrium Solutions",
+      "place": "Mumbai",
+      "start": "2026-02",
+      "end": null,
+      "bullets": [
+        "Run product and growth across Atrium's ventures, working directly with founder Rajesh Jain. Prashnam now sits under Atrium.",
+        "Portfolio: **Tumbelo** (marketing automation), **Albumyst** (digital trading card game), **WePredict / prashnam.org** (prediction market game) and **NeoMails** (email monetisation).",
+        "Work on a forecasting and decision-intelligence collaboration with RANE, and on Progeny and Emergic."
+      ]
+    },
+    {
+      "title": "AMP Lead, Deliverability Expert team",
+      "org": "Netcore Cloud",
+      "place": "Mumbai",
+      "start": "2022-11",
+      "end": null,
+      "bullets": [
+        "Own custom AMP for Email (\"Living Emails\") for enterprise clients from brief to send, leading a front-end and back-end team.",
+        "Grew revenue **300%** from FY23–24 to FY24–25, then a further ~69% from FY24–25 to date.",
+        "Delivered **1,200+ AMP projects** for **150+ clients** in BFSI and other industries across India, North America, Europe, South-East Asia, the Middle East and Africa.",
+        "Built the AMP project framework for interactive campaigns. Contributed to automation tools, Apple CSS interactive mail launches and accessibility work.",
+        "Advise clients on AMP strategy and deliverability."
+      ]
+    },
+    {
+      "title": "Product & Project Manager",
+      "org": "R.AMP.age by Netcore Cloud, under Prashnam",
+      "place": "Mumbai",
+      "start": "2023-04",
+      "end": "2025-12",
+      "bullets": [
+        "Ran the day-to-day workflow of one of the leading AMP services agencies globally.",
+        "Led resource allocation and the product development team, and worked up new AMP use cases with clients.",
+        "Delivered and consulted on AMP campaigns across industries, then moved into the Atrium role."
+      ]
+    },
+    {
+      "title": "Team Management & Consulting Intern",
+      "org": "R.AMP.age & Prashnam, with Netcore Cloud",
+      "place": "Mumbai",
+      "start": "2022-11",
+      "end": "2023-04",
+      "bullets": [
+        "Researched AMP for Email and turned it into practical client use cases.",
+        "Organised client meetings, supported acquisition and allocated work across the product team."
+      ]
+    },
+    {
+      "title": "Client Portfolio Management Assistant",
+      "org": "T. Rowe Price",
+      "place": "London",
+      "start": "2022-03",
+      "end": "2022-06",
+      "bullets": [
+        "Supported the PNC Financial Services Group relationship, assisted investment consultants with client transactions and researched cryptocurrency markets."
+      ]
+    },
+    {
+      "title": "Summer Project Intern",
+      "org": "Motilal Oswal Asset Management",
+      "place": "Mumbai",
+      "start": "2021-07",
+      "end": "2021-09",
+      "bullets": [
+        "Wrote the research project \"Evolution of Passive Funds in India\" on mutual fund trends, investor behaviour and returns."
+      ]
+    },
+    {
+      "title": "Intern",
+      "org": "Rise by Barclays",
+      "place": "Mumbai",
+      "start": "2018-03",
+      "end": "2018-06",
+      "bullets": [
+        "Researched IoT, AI, blockchain, insurtech, cybersecurity and fintech trends in India, and supported Rise Mumbai's flagship fintech programme."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Product & growth",
+      "items": ["Product management", "Lifecycle marketing", "Retention", "Personalisation", "CRM"]
+    },
+    { "group": "Email", "items": ["AMP for Email", "Interactive email", "Deliverability"] },
+    {
+      "group": "Delivery",
+      "items": ["Stakeholder management", "Client consulting", "Scrum", "Kanban", "ClickUp", "Trello"]
+    },
+    { "group": "Tools", "items": ["Figma", "Canva", "Pencil", "AMP Playground", "ChatGPT"] }
+  ],
+  "education": [
+    {
+      "award": "BSc (Hons) Business, Management and Marketing",
+      "school": "University of Bath, UK",
+      "years": "2019 – 2022"
+    },
+    { "award": "HSC, Commerce", "school": "Jai Hind College, Mumbai", "years": "2019" },
+    { "award": "ICSE", "school": "The Cathedral & John Connon School, Mumbai", "years": "2017" }
+  ],
+  "languages": [
+    { "name": "English", "level": "Fluent" },
+    { "name": "Hindi", "level": "Fluent" },
+    { "name": "French", "level": "Basic" },
+    { "name": "Spanish", "level": "Basic" },
+    { "name": "Marathi", "level": "Basic" }
+  ],
+  "interests": "Football, rugby and sport; fitness and mental wellness; film and media analysis; writing; gaming."
+}

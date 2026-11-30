@@ -1,0 +1,9 @@
+dist
+node_modules
+public/games
+reference
+pnpm-lock.yaml
+.astro
+test-results
+playwright-report
+.lighthouseci

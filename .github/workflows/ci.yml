@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      render_baselines:
+        description: Render Linux visual baselines
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  check:
+    name: Check, build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm lint
+
+      - name: Production build
+        run: pnpm build
+      - name: The test-only post never ships
+        run: |
+          if grep -rl "fixture-post" dist; then
+            echo "::error::A production build contains the test fixture post."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Render Linux visual baselines
+        if: inputs.render_baselines
+        run: pnpm test:update-snapshots
+      - uses: actions/upload-artifact@v4
+        if: inputs.render_baselines
+        with:
+          name: linux-visual-baselines
+          path: tests/__snapshots__/visual.spec.ts/*-linux.png
+
+      - name: Playwright
+        run: pnpm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+      # The Playwright run rebuilt dist with the test fixture, so this
+      # rebuilds for production before measuring.
+      - name: Lighthouse budgets
+        run: pnpm lighthouse
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: check
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Skip until the Cloudflare secrets exist
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::No Cloudflare secrets yet, so nothing deploys. See the README, Deploy to Cloudflare Pages."
+      - uses: actions/download-artifact@v4
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        with:
+          name: dist
+          path: dist
+      - name: Deploy
+        id: deploy
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # First deploy: create the Pages project. Later runs: it exists, so this is a no-op.
+          preCommands: wrangler pages project create ${{ vars.CLOUDFLARE_PROJECT || 'djxi' }} --production-branch=main || true
+          command: >-
+            pages deploy dist
+            --project-name=${{ vars.CLOUDFLARE_PROJECT || 'djxi' }}
+            --branch=${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+      - name: Preview URL
+        if: steps.deploy.outcome == 'success'
+        run: echo "Deployed to ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"

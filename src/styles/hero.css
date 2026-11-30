@@ -1,0 +1,213 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(110% 80% at 85% 5%, #8e9296 0%, transparent 55%),
+    radial-gradient(80% 70% at 0% 100%, color-mix(in srgb, var(--royal) 45%, transparent), transparent 62%),
+    linear-gradient(180deg, var(--nardo), #4c5054);
+}
+.hero-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.hero-gl.on {
+  opacity: 1;
+}
+.hero-in {
+  width: min(100% - 2 * var(--gutter), 1200px);
+  margin-inline: auto;
+  padding: 112px 0 clamp(28px, 6vh, 64px);
+}
+.name {
+  font-weight: 900;
+  margin: 0 0 clamp(20px, 3.5vh, 36px);
+  text-shadow: 0 2px 40px rgba(10, 14, 18, 0.2);
+}
+.line {
+  display: block;
+  line-height: 0.86;
+  padding-bottom: 0.11em;
+  margin-bottom: -0.11em;
+}
+.l1 {
+  font-family: 'Archivo', 'Archivo L1 Fallback', 'Archivo Fallback', system-ui, sans-serif;
+  font-size: clamp(3.2rem, 15.5vw, 13.5rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.l2 {
+  font-family: 'Archivo', 'Archivo L2 Fallback', 'Archivo Fallback', system-ui, sans-serif;
+  font-size: clamp(2.6rem, 11.5vw, 10.5rem);
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.fit {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Each line is a mask while the name rises. Once the entrance is over the
+   mask comes off, so the soft text shadow isn't clipped into a box. */
+.js .line {
+  overflow: hidden;
+}
+.js .hero.done .line {
+  overflow: visible;
+}
+/* The one orchestrated entrance: the name rises out of its masks while the
+   lede and buttons fade in. hero-fit.ts adds .ready on the first frame. The
+   fade starts with the rise, not after it: the lede is the page's LCP
+   element, and Lighthouse counts it from the first frame it shows. */
+.js .fit {
+  transform: translateY(112%);
+}
+.js .hero.ready .fit {
+  transform: none;
+  transition: transform 1s var(--ease);
+}
+.js .hero.ready .l2 .fit {
+  transition-delay: 0.09s;
+}
+/* Held in the masks while the tunnel walk-out plays (see walkout.ts). */
+.js .hero.ready.hold .fit {
+  transform: translateY(112%);
+  transition: none;
+}
+.hero-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) auto;
+  gap: 24px 48px;
+  align-items: end;
+  justify-content: space-between;
+}
+.lede {
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  line-height: 1.45;
+  max-width: 40ch;
+  text-shadow: 0 1px 18px rgba(10, 14, 18, 0.3);
+}
+.js .hero-foot {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.js .hero.ready .hero-foot {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s var(--ease);
+}
+/* If the script never runs, show everything anyway. */
+@keyframes hero-failsafe {
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.js .hero:not(.ready) .fit,
+.js .hero:not(.ready) .hero-foot {
+  animation: hero-failsafe 0.6s var(--ease) 2.5s forwards;
+}
+@media (max-width: 760px) {
+  .hero-foot {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ball and goal */
+.egg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.egg-ball,
+.egg-goal {
+  position: absolute;
+  pointer-events: auto;
+}
+.egg-ball {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0;
+  transition:
+    opacity 0.5s,
+    transform 0.12s var(--ease);
+  touch-action: manipulation;
+}
+.egg-ball.show {
+  opacity: 0.92;
+}
+.egg-ball:hover {
+  transform: scale(1.1);
+}
+.egg-ball:active {
+  transform: scale(0.9);
+}
+.egg-ball svg {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+.egg-goal {
+  width: 58px;
+  height: 42px;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.egg-goal.show {
+  opacity: 0.55;
+}
+.egg-tally {
+  position: absolute;
+  right: var(--gutter);
+  top: 84px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.egg-tally.show {
+  opacity: 0.85;
+}
+.spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .fit,
+  .js .hero-foot {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .hero-gl,
+  .egg-ball,
+  .egg-goal,
+  .egg-tally {
+    transition: none;
+  }
+}

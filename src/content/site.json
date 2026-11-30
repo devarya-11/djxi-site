@@ -1,0 +1,111 @@
+{
+  "_confirm": [],
+  "siteUrl": "https://djxi.pages.dev",
+  "contact": {
+    "email": "devaryaxi@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/devarya-jhunjhunwala-4a3292143",
+    "cv": "/cv.pdf"
+  },
+  "games": [
+    {
+      "id": "going-once",
+      "kind": "hosted",
+      "title": "Going Once",
+      "src": "/games/going-once/",
+      "meta": "Auction party game for 2 to 12"
+    },
+    {
+      "id": "ucl-draft",
+      "kind": "hosted",
+      "title": "UCL Draft",
+      "src": "/games/ucl-draft/",
+      "meta": "Draft a Champions League XI, solo"
+    },
+    {
+      "id": "penalty",
+      "kind": "native",
+      "title": "Penalty shootout",
+      "meta": "One player, about a minute"
+    }
+  ],
+  "bestXI": {
+    "title": "My dream XI",
+    "formation": "3-3-3-1",
+    "players": [
+      {
+        "pos": "GK",
+        "x": 50,
+        "y": 90,
+        "name": "Courtois"
+      },
+      {
+        "pos": "LB",
+        "x": 20,
+        "y": 71,
+        "name": "Marcelo"
+      },
+      {
+        "pos": "CB",
+        "x": 50,
+        "y": 74,
+        "name": "Ramos"
+      },
+      {
+        "pos": "RB",
+        "x": 80,
+        "y": 71,
+        "name": "Carvajal"
+      },
+      {
+        "pos": "CM",
+        "x": 27,
+        "y": 54,
+        "name": "Kroos"
+      },
+      {
+        "pos": "AM",
+        "x": 50,
+        "y": 45,
+        "name": "Isco"
+      },
+      {
+        "pos": "CM",
+        "x": 73,
+        "y": 54,
+        "name": "Modric"
+      },
+      {
+        "pos": "LW",
+        "x": 18,
+        "y": 31,
+        "name": "Di Maria"
+      },
+      {
+        "pos": "CF",
+        "x": 50,
+        "y": 30,
+        "name": "Benzema"
+      },
+      {
+        "pos": "RW",
+        "x": 82,
+        "y": 31,
+        "name": "Bale"
+      },
+      {
+        "pos": "ST",
+        "x": 50,
+        "y": 13,
+        "name": "CR7"
+      }
+    ],
+    "coach": "Don Carlo Ancelotti",
+    "assistant": "Zizou",
+    "subs": ["Jude", "Vini", "Valverde"]
+  },
+  "channel": {
+    "name": "Real Madrid Masala",
+    "blurb": "My unofficial channel of short videos on Real Madrid, in English, for fans in India.",
+    "url": "https://www.youtube.com/channel/UCbmW5IAgLUkOlo8Bguk4ZVw"
+  }
+}

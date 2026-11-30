@@ -1,0 +1,67 @@
+---
+import type { HostedGame } from '../../../lib/site';
+import PosterCopy from '../PosterCopy.astro';
+
+interface Props {
+  game: HostedGame;
+}
+const { game } = Astro.props;
+---
+
+<div class="go-poster ucl-poster" data-poster>
+  <div class="scoreline" aria-hidden="true">
+    <span>13</span>
+    <span class="dash">–</span>
+    <span>0</span>
+  </div>
+  <PosterCopy game={game}>
+    <Fragment slot="tag">Spin the wheel, draft Champions League legends, and try to win all 13.</Fragment>
+    Each spin lands on a real club-season from the 1990s to now. Pick one player from it, fill your formation
+    over 11 spins, then play the league phase through to the final. Modes include One Club, Hard Mode with
+    hidden ratings, and Pure Chaos.
+    <Fragment slot="note">Your run saves on this device, so you can pick it up later.</Fragment>
+  </PosterCopy>
+</div>
+
+<style is:global>
+  .ucl-poster {
+    background:
+      radial-gradient(70% 70% at 25% 40%, rgba(0, 82, 159, 0.45), transparent 70%),
+      radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.35), transparent), #000d2e;
+  }
+  .ucl-poster .go-body {
+    color: #b9c3d6;
+  }
+  .ucl-poster .go-note {
+    color: #93a0b8;
+  }
+  .scoreline {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.06em;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 900;
+    font-stretch: 125%;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .scoreline span:last-child {
+    color: #e8b84b;
+  }
+  .scoreline .dash {
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 500;
+  }
+  [data-hosted='ucl-draft'] .frame,
+  [data-hosted='ucl-draft'] .frame::before {
+    background-color: #000d2e;
+  }
+  @media (max-width: 720px) {
+    .scoreline {
+      font-size: clamp(3.5rem, 20vw, 5.5rem);
+    }
+  }
+</style>

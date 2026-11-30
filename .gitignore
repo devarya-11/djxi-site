@@ -1,0 +1,18 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# test and audit output
+test-results/
+playwright-report/
+.lighthouseci/
+
+# local env and editor files
+.env
+.env.*
+.DS_Store
+*.log
+pw.local.config.ts

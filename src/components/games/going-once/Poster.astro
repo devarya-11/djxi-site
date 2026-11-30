@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import type { HostedGame } from '../../../lib/site';
+import PosterCopy from '../PosterCopy.astro';
+import thali from '../../../assets/games/going-once/dream-thali.webp';
+import bollywood from '../../../assets/games/going-once/bollywood-blockbuster.webp';
+import gavel from '../../../assets/games/going-once/gavel.webp';
+import startup from '../../../assets/games/going-once/perfect-start-up.webp';
+import zombie from '../../../assets/games/going-once/zombie-survival-kit.webp';
+
+interface Props {
+  game: HostedGame;
+}
+const { game } = Astro.props;
+
+// Fanned cards. Offsets are container query units, so the fan always fits.
+const cards = [
+  { img: thali, label: 'Dream Thali', x: '-31cqi', y: '5cqi', r: '-15deg', bg: '#CFE6C8' },
+  { img: bollywood, label: 'Bollywood Blockbuster', x: '-16cqi', y: '1.5cqi', r: '-7deg', bg: '#FFD9B8' },
+  { img: gavel, label: 'Going once, going twice', x: '0px', y: '-1cqi', r: '0deg', bg: '#FFE7A3' },
+  { img: startup, label: 'Perfect Start-up', x: '16cqi', y: '1.5cqi', r: '7deg', bg: '#D7E3FF' },
+  { img: zombie, label: 'Zombie Survival Kit', x: '31cqi', y: '5cqi', r: '15deg', bg: '#F6D0E0' },
+];
+---
+
+<div class="go-poster" data-poster>
+  <div class="fan" aria-hidden="true">
+    {cards.map((c) => (
+      <div class="card" style={`--x:${c.x};--y:${c.y};--r:${c.r};--bg:${c.bg}`}>
+        <Image src={c.img} alt="" width={160} height={160} loading="lazy" decoding="async" />
+        <span>{c.label}</span>
+      </div>
+    ))}
+  </div>
+  <PosterCopy game={game}>
+    <Fragment slot="tag">An evening sale for 2 to 12 paddles and one phone.</Fragment>
+    Everyone starts with ₹10. Bid on lots to build the best thali, heist crew, start-up or 5-a-side, pitch it
+    to the table, then everyone rates the other builds in secret. There are 19 themes.
+    <Fragment slot="note">Pass one phone around the table. Your game saves on this device.</Fragment>
+  </PosterCopy>
+</div>
+
+<script>
+  const fan = document.querySelector('.fan');
+  if (fan) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry?.isIntersecting) return;
+          fan.classList.add('near');
+          io.disconnect();
+        },
+        { rootMargin: '600px 0px' },
+      );
+      io.observe(fan);
+    } else fan.classList.add('near');
+  }
+</script>

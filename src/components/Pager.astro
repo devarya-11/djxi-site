@@ -1,0 +1,32 @@
+---
+// "Next page" link at the foot of every inner page.
+import { nextPage, pageNumber, type PageId } from '../lib/pages';
+
+interface Props {
+  page: PageId;
+}
+const next = nextPage(Astro.props.page);
+---
+
+<nav class="pager" aria-label="Next page">
+  <a class="wrap pager-in" href={next.href}>
+    <span class="pager-k">
+      Next{' '}
+      <span class="pager-n" aria-hidden="true">
+        {pageNumber(next.id)}
+      </span>
+    </span>
+    <span class="pager-t">{next.label}</span>
+    <span class="pager-arrow" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <path
+          d="M5 14h17M15 7l7 7-7 7"
+          stroke="currentColor"
+          stroke-width="2.25"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </span>
+  </a>
+</nav>

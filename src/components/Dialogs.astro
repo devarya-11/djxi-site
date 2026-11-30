@@ -1,0 +1,38 @@
+---
+import '../styles/dialogs.css';
+import '../styles/article.css';
+---
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="bar">
+    <h2 id="sheetTitle">Game</h2>
+    <div class="bar-tools">
+      <a class="btn-sm" id="sheetTab" target="_blank" rel="noopener">
+        New tab
+      </a>
+      <button class="btn-sm" type="button" data-close>
+        Close
+      </button>
+    </div>
+  </div>
+  <div class="sheet-body frame" id="sheetBody"></div>
+</dialog>
+
+<dialog class="reader" id="reader" aria-label="Real Madrid Room post">
+  <div class="bar">
+    <p class="bar-status">Real Madrid Room</p>
+    <div class="bar-tools">
+      <a class="btn-sm" id="readerPage">
+        Open as a page
+      </a>
+      <button class="btn-sm" type="button" data-close autofocus>
+        Close
+      </button>
+    </div>
+  </div>
+  <div class="reader-body" id="readerBody"></div>
+</dialog>
+
+<script>
+  import '../scripts/dialog.ts';
+</script>

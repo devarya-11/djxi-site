@@ -1,0 +1,32 @@
+---
+// The words and buttons on a hosted game's poster. Slots: default (body
+// copy), "tag" (one-line pitch) and "note" (small print under the buttons).
+import type { HostedGame } from '../../lib/site';
+
+interface Props {
+  game: HostedGame;
+}
+const { game } = Astro.props;
+---
+
+<div class="go-copy">
+  <h2 class="go-title">{game.title}</h2>
+  <p class="go-tag">
+    <slot name="tag" />
+  </p>
+  <p class="go-body">
+    <slot />
+  </p>
+  <div class="go-actions">
+    <button class="btn btn-gold" type="button" data-play>
+      Play {game.title}
+    </button>
+    <a class="btn btn-line" href={game.src} target="_blank" rel="noopener">
+      Open in a new tab<span class="sr">, {game.title}</span>
+    </a>
+  </div>
+  <p class="go-note">
+    <slot name="note" />
+  </p>
+  <p class="go-err" data-err role="alert" hidden></p>
+</div>

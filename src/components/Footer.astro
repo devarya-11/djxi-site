@@ -1,0 +1,85 @@
+---
+import { pages } from '../lib/pages';
+import { site } from '../lib/site';
+
+const year = new Date().getFullYear();
+const { email } = site.contact;
+---
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="mark" role="img" aria-label="DJXI">
+        <span aria-hidden="true">
+          DJ<b>XI</b>
+        </span>
+      </span>
+      <p>
+        © <span data-year>{year}</span> Devarya Jhunjhunwala, Mumbai
+      </p>
+    </div>
+    <ul class="foot-links" role="list" aria-label="Pages">
+      {pages.map((p) => (
+        <li>
+          <a href={p.href}>{p.label}</a>
+        </li>
+      ))}
+      {email && (
+        <li>
+          <a href={`mailto:${email}`}>{email}</a>
+        </li>
+      )}
+    </ul>
+  </div>
+</footer>
+
+<style is:global>
+  .foot {
+    background: var(--gun-deep);
+    color: var(--nardo-pale);
+    padding: 40px 0 44px;
+    font-size: 0.9375rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .foot-in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px 40px;
+  }
+  .foot-brand {
+    display: grid;
+    gap: 10px;
+  }
+  .foot .mark {
+    font-size: 1.75rem;
+    color: #fff;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 640px;
+    justify-content: flex-end;
+  }
+  .foot-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--nardo-pale);
+    text-decoration: none;
+  }
+  .foot-links a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  @media (max-width: 720px) {
+    .foot-links {
+      justify-content: flex-start;
+      margin-left: -10px;
+    }
+  }
+</style>

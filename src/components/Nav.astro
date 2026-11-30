@@ -1,0 +1,49 @@
+---
+import '../styles/nav.css';
+import { pages, type PageId } from '../lib/pages';
+
+interface Props {
+  current?: PageId | undefined;
+  home?: boolean;
+}
+const { current, home = false } = Astro.props;
+---
+
+<a class="skip" href="#main">
+  Skip to content
+</a>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="DJXI, home" aria-current={home ? 'page' : undefined}>
+      <span class="mark" aria-hidden="true">
+        DJ<b>XI</b>
+      </span>
+    </a>
+    <ul class="links" role="list">
+      {pages.map((p) => (
+        <li>
+          <a href={p.href} data-page={p.id} aria-current={p.id === current ? 'page' : undefined}>
+            {p.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu">
+      Menu
+    </button>
+  </div>
+</nav>
+<nav id="menu" class="menu" popover aria-label="Pages">
+  <a href="/" aria-current={home ? 'page' : undefined}>
+    Home
+  </a>
+  {pages.map((p) => (
+    <a href={p.href} aria-current={p.id === current ? 'page' : undefined}>
+      {p.label}
+    </a>
+  ))}
+</nav>
+
+<script>
+  import '../scripts/nav.ts';
+</script>

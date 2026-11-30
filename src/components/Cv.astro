@@ -1,0 +1,608 @@
+---
+import PageTitle from './PageTitle.astro';
+import { cv, inline, strip } from '../lib/cv';
+import { formatMonth } from '../lib/profile';
+import { site } from '../lib/site';
+
+const { email, linkedin, cv: pdf } = site.contact;
+const now = cv.updated;
+const chart = strip(cv.roles, now);
+const short = (org: string) => org.split(/,| by | with | Asset /)[0]!.trim();
+const when = (r: (typeof cv.roles)[number]) =>
+  `${formatMonth(r.start)} to ${r.end ? formatMonth(r.end) : 'now'}`;
+// Oldest at the top of the strip, so it reads left to right and top to bottom.
+const chartRows = cv.roles.map((r, i) => ({ r, bar: chart.bars[i]! })).reverse();
+---
+
+<section id="cv" class="sec sec-deep cv" aria-labelledby="h-cv">
+  <div class="wrap">
+    <PageTitle page="cv" id="h-cv">
+      CV
+    </PageTitle>
+
+    <header class="cv-head">
+      <div>
+        <p class="cv-name">{cv.name}</p>
+        <p class="cv-line">{cv.headline}</p>
+        <p class="cv-meta">
+          {cv.location} · Updated <time datetime={now}>{formatMonth(now)}</time>
+        </p>
+      </div>
+      <div class="cv-actions">
+        {pdf && (
+          <a class="btn btn-gold" href={pdf} download="Devarya_Jhunjhunwala_CV.pdf">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M9 2v10m0 0 4-4m-4 4L5 8M3 15h12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            Download PDF
+          </a>
+        )}
+        {email && (
+          <a class="btn btn-line" href={`mailto:${email}`}>
+            Email me
+          </a>
+        )}
+        {linkedin && (
+          <a class="btn btn-line" href={linkedin} target="_blank" rel="noopener">
+            LinkedIn<span class="sr">, opens in a new tab</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    <ul class="stats" role="list" aria-label="Highlights">
+      {cv.highlights.map((h, i) => (
+        <li class="stat" style={`--i:${i}`}>
+          <b class="stat-v">
+            <span aria-hidden="true" data-count={h.value}>
+              {h.value}
+            </span>
+            <span class="sr">{h.value}</span>
+          </b>
+          <span class="stat-l">{h.label}</span>
+        </li>
+      ))}
+    </ul>
+
+    <p class="cv-summary">{cv.summary}</p>
+
+    <figure class="strip" aria-labelledby="h-strip" data-reveal>
+      <figcaption id="h-strip" class="cv-k">
+        Career at a glance
+      </figcaption>
+      <ol class="strip-rows" role="list" style={`--step:${chart.yearStep * 100}%`}>
+        {chartRows.map(({ r, bar }, i) => (
+          <li class:list={['strip-row', { now: !r.end }]}>
+            <span class="strip-label">
+              {short(r.org)}
+              <span class="sr">
+                , {r.title}, {when(r)}
+              </span>
+            </span>
+            <span class="strip-track" aria-hidden="true">
+              <span
+                class="strip-bar"
+                style={`--l:${(bar.left * 100).toFixed(3)}%;--w:${(bar.width * 100).toFixed(3)}%;--d:${i * 70}ms`}
+              ></span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div class="strip-years" aria-hidden="true">
+        <span class="strip-pad"></span>
+        <span class="strip-axis">
+          {chart.years.slice(0, -1).map((y) => (
+            <span>{String(y)}</span>
+          ))}
+        </span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="sec sec-gun cv-body" aria-labelledby="h-exp">
+  <div class="wrap">
+    <h2 class="cv-k" id="h-exp">
+      Experience
+    </h2>
+    <ol class="roles" role="list">
+      {cv.roles.map((r) => (
+        <li class:list={['role', { now: !r.end }]} data-reveal>
+          <div class="role-when">
+            <p>
+              <time datetime={r.start}>{formatMonth(r.start)}</time> to{' '}
+              {r.end ? <time datetime={r.end}>{formatMonth(r.end)}</time> : 'now'}
+            </p>
+            {!r.end && <span class="pill">Current</span>}
+          </div>
+          <div class="role-main">
+            <h3>{r.title}</h3>
+            <p class="role-org">
+              {r.org} · {r.place}
+            </p>
+            <ul>
+              {r.bullets.map((b) => (
+                <li set:html={inline(b)} />
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="cv-grid">
+      <div class="cv-card" data-reveal>
+        <h2 class="cv-k">Skills</h2>
+        {cv.skills.map((s) => (
+          <div class="skill">
+            <h3>{s.group}</h3>
+            <ul class="chips" role="list">
+              {s.items.map((x) => (
+                <li>{x}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="cv-card" data-reveal>
+        <h2 class="cv-k">Education</h2>
+        <ul class="edu" role="list">
+          {cv.education.map((e) => (
+            <li>
+              <b>{e.award}</b>
+              <span>{e.school}</span>
+              <span class="edu-y">{e.years}</span>
+            </li>
+          ))}
+        </ul>
+        <h2 class="cv-k cv-k2">Languages</h2>
+        <ul class="langs" role="list">
+          {cv.languages.map((l) => (
+            <li>
+              <span>{l.name}</span>
+              <span class:list={['lvl', l.level.toLowerCase()]}>{l.level}</span>
+            </li>
+          ))}
+        </ul>
+        {cv.interests && (
+          <>
+            <h2 class="cv-k cv-k2">Interests</h2>
+            <p class="interests">{cv.interests}</p>
+          </>
+        )}
+      </div>
+    </div>
+
+    {pdf && (
+      <div class="cv-end">
+        <p>Want it on paper? The PDF has the same content, laid out for A4.</p>
+        <a class="btn btn-gold" href={pdf} download="Devarya_Jhunjhunwala_CV.pdf">
+          Download the CV (PDF)
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  import '../scripts/cv.ts';
+</script>
+
+<style is:global>
+  .cv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .cv-name {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .cv-line {
+    margin-top: 8px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .cv-meta {
+    margin-top: 6px;
+    color: var(--nardo-pale);
+    font-size: 0.9375rem;
+  }
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 40px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .stat {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: clamp(18px, 3vw, 28px);
+    background: var(--gun-deep);
+  }
+  .stat-v {
+    font-size: clamp(1.625rem, 4.4vw, 4rem);
+    font-weight: 900;
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+  .stat:first-child .stat-v {
+    color: var(--gold);
+  }
+  .stat-l {
+    color: var(--nardo-pale);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .cv-summary {
+    margin-top: clamp(40px, 6vw, 64px);
+    max-width: 52ch;
+    font-family: var(--read);
+    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+    line-height: 1.45;
+    color: #eef0f1;
+  }
+
+  .cv-k {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .cv-k2 {
+    margin-top: 36px;
+  }
+
+  /* Career strip: one bar per role on a shared year axis. */
+  .strip {
+    margin: clamp(48px, 7vw, 80px) 0 0;
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .strip-rows {
+    display: grid;
+    gap: 10px;
+  }
+  .strip-row,
+  .strip-years {
+    display: grid;
+    grid-template-columns: minmax(96px, 210px) 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .strip-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--nardo-pale);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .strip-row.now .strip-label {
+    color: #fff;
+  }
+  .strip-track {
+    position: relative;
+    height: 14px;
+    border-radius: 7px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px var(--step));
+  }
+  .strip-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--l);
+    width: var(--w);
+    min-width: 6px;
+    border-radius: 7px;
+    background: var(--nardo-dim);
+    transform-origin: left;
+  }
+  .strip-row.now .strip-bar {
+    background: linear-gradient(90deg, #d99a00, var(--gold));
+    box-shadow: 0 0 18px rgba(254, 190, 16, 0.45);
+  }
+  .strip-years {
+    margin-top: 12px;
+  }
+  .strip-axis {
+    display: flex;
+    font-size: 0.75rem;
+    color: var(--nardo-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .strip-axis span {
+    flex: 1;
+  }
+
+  /* Experience */
+  .roles {
+    display: grid;
+  }
+  .role {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 8px 40px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .role:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .role-when p {
+    color: var(--nardo-pale);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .role.now .role-when p {
+    color: var(--gold);
+  }
+  .pill {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gun-deep);
+    background: var(--gold);
+  }
+  .role h3 {
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    font-weight: 750;
+    letter-spacing: -0.015em;
+  }
+  .role-org {
+    margin-top: 6px;
+    color: var(--nardo-pale);
+  }
+  .role ul {
+    margin-top: 14px;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 8px;
+    max-width: 68ch;
+    color: #e3e6e8;
+  }
+  .role li::marker {
+    color: var(--gold);
+  }
+  .role b {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .cv-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    margin-top: clamp(48px, 7vw, 80px);
+  }
+  .cv-card {
+    padding: clamp(22px, 3vw, 36px);
+    border-radius: 18px;
+    background: var(--gun-deep);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .skill + .skill {
+    margin-top: 22px;
+  }
+  .skill h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: #eef0f1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .edu {
+    display: grid;
+    gap: 16px;
+  }
+  .edu li {
+    display: grid;
+    gap: 2px;
+    color: var(--nardo-pale);
+  }
+  .edu b {
+    color: #fff;
+    font-weight: 650;
+  }
+  .edu-y {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .langs {
+    display: grid;
+    gap: 8px;
+  }
+  .langs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+  }
+  .lvl {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--nardo-pale);
+  }
+  .lvl.fluent {
+    color: var(--gold);
+  }
+  .interests {
+    color: var(--nardo-pale);
+  }
+  .cv-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: clamp(48px, 7vw, 80px);
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: 18px;
+    background: linear-gradient(120deg, rgba(0, 82, 159, 0.45), rgba(0, 82, 159, 0.12));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .cv-end p {
+    font-size: 1.125rem;
+    max-width: 40ch;
+  }
+
+  /* Arrival motion: only with JS, and never with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .stat {
+      animation: cv-up 0.7s var(--ease) calc(0.25s + var(--i) * 0.08s) both;
+    }
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.6s var(--ease),
+        transform 0.6s var(--ease);
+    }
+    .js [data-reveal].in {
+      opacity: 1;
+      transform: none;
+    }
+    .js .strip .strip-bar {
+      transform: scaleX(0);
+      transition: transform 0.9s var(--ease) var(--d);
+    }
+    .js .strip.in .strip-bar {
+      transform: none;
+    }
+  }
+  @keyframes cv-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cv-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 720px) {
+    .role {
+      grid-template-columns: 1fr;
+    }
+    .role-when {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pill {
+      margin-top: 0;
+    }
+    .strip-row,
+    .strip-years {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .strip-pad {
+      display: none;
+    }
+    .strip-rows {
+      gap: 14px;
+    }
+    .strip-axis span:nth-child(even) {
+      visibility: hidden;
+    }
+    .cv-actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .role,
+    .role:last-child {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    .chips li {
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  @media print {
+    .nav,
+    .menu,
+    .skip,
+    .foot,
+    .pager,
+    .cv-actions,
+    .cv-end,
+    .strip {
+      display: none !important;
+    }
+    .cv,
+    .cv-body,
+    .stat,
+    .cv-card {
+      background: #fff !important;
+      color: #000 !important;
+      box-shadow: none !important;
+    }
+    .cv *,
+    .cv-body * {
+      color: #000 !important;
+    }
+    .sec {
+      padding-block: 12px !important;
+    }
+    .role {
+      break-inside: avoid;
+    }
+  }
+</style>

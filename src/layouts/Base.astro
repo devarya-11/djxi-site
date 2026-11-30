@@ -1,0 +1,100 @@
+---
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/base.css';
+import archivoCore from '../assets/fonts/archivo-core.woff2?url';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Pager from '../components/Pager.astro';
+import type { PageId } from '../lib/pages';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path for the share image, e.g. /og/index.png */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Marks the homepage in the nav. */
+  home?: boolean;
+  /** Which of the main pages this is: marks it in the nav and adds the next-page link. */
+  current?: PageId;
+  /** Play the homepage entrance, the tunnel walk-out (see src/scripts/walkout.ts). */
+  entrance?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  ogType = 'website',
+  jsonLd = [],
+  noindex = false,
+  home = false,
+  current,
+  entrance = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#28323A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={archivoCore} as="font" type="font/woff2" crossorigin fetchpriority="high" />
+    <link rel="alternate" type="application/rss+xml" title="Real Madrid Room" href="/rss.xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Devarya Jhunjhunwala" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {image && (
+      <>
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+      </>
+    )}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    {entrance && <script is:inline>
+      // Decide before first paint whether the walk-out plays: motion allowed,
+      // no #section in the address, and not already seen in the last day.
+      // ?intro replays it; ?nointro skips it.
+      (function () {
+        const d = document.documentElement;
+        const q = location.search;
+        try {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (/[?&]nointro\b/.test(q) || (location.hash && location.hash !== '#top')) return;
+          const seen = +localStorage.getItem('djxi_intro') || 0;
+          if (/[?&]intro\b/.test(q) || Date.now() - seen > 864e5) d.classList.add('walkout-on');
+        } catch {
+          // Storage blocked: play it; it's skippable.
+          d.classList.add('walkout-on');
+        }
+      })();
+    </script>}
+    {jsonLd.map((data) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
+    ))}
+  </head>
+  <body>
+    <Nav home={home} current={current} />
+    <slot />
+    {current && <Pager page={current} />}
+    <Footer />
+  </body>
+</html>

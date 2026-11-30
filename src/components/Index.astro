@@ -1,0 +1,186 @@
+---
+// The homepage contents list: one large row per page, each with a line drawn
+// from that page's own content so the teasers stay true as the content changes.
+import { pages, pageNumber, type PageId } from '../lib/pages';
+import { profile } from '../lib/profile';
+import { getProjects, orgsOf } from '../lib/projects';
+import { site } from '../lib/site';
+
+const projects = await getProjects();
+const current = profile.work.roles.filter((r) => !r.end);
+const list = (items: string[]) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const count = (n: number) => words[n] ?? String(n);
+const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+
+const teasers: Record<PageId, string> = {
+  about: profile.about.lead,
+  work: `Now: ${list(current.map((r) => `${r.title}, ${r.org.split(',')[0]}`))}.`,
+  cv: 'The full CV, with a one-click PDF download.',
+  projects: `${cap(count(projects.length))} projects across ${list(orgsOf(projects))}.`,
+  games: `${cap(count(site.games.length))} games, all playable right in the browser.`,
+  room: 'Writing on Real Madrid, my XI and the Real Madrid Masala channel.',
+  contact: 'Product, growth or sports tech. Email is the quickest way.',
+};
+---
+
+<section class="index" aria-labelledby="h-index">
+  <div class="wrap">
+    <h2 class="index-k" id="h-index">
+      Contents
+    </h2>
+    <ol class="rows" role="list">
+      {pages.map((p) => (
+        <li>
+          <a class="row" href={p.href} data-page={p.id}>
+            <span class="row-n" aria-hidden="true">
+              {pageNumber(p.id)}
+            </span>
+            <span class="row-t">{p.label}</span>
+            <span class="row-d">{teasers[p.id]}</span>
+            <span class="row-a" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M5 14h17M15 7l7 7-7 7"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+  .index {
+    background: var(--gun-deep);
+    color: #fff;
+    padding-block: clamp(64px, 9vw, 120px);
+  }
+  .index-k {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: clamp(20px, 3vw, 32px);
+  }
+  .rows {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  /* Rows sit 8px apart so neighbouring links never touch. */
+  .rows li {
+    padding-block: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 22rem) 44px;
+    gap: 8px 28px;
+    align-items: center;
+    padding: clamp(16px, 2.2vw, 26px) 0;
+    text-decoration: none;
+    color: #fff;
+    isolation: isolate;
+  }
+  /* A gold wash that sweeps in from the left on hover. */
+  .row::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-1 * var(--gutter));
+    z-index: -1;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+  .row-n {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--nardo-dim);
+    transition: color 0.3s;
+  }
+  .row-t {
+    font-size: clamp(2rem, 5.4vw, 4.25rem);
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    transition: transform 0.45s var(--ease);
+  }
+  .row-d {
+    color: var(--nardo-pale);
+    font-size: 1rem;
+    line-height: 1.45;
+    transition: color 0.3s;
+  }
+  .row-a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    transition:
+      transform 0.45s var(--ease),
+      border-color 0.3s;
+  }
+  @media (hover: hover) {
+    .row:hover::before {
+      transform: scaleX(1);
+    }
+    .row:hover,
+    .row:hover .row-n,
+    .row:hover .row-d {
+      color: var(--gun-deep);
+    }
+    .row:hover .row-t {
+      transform: translateX(10px);
+    }
+    .row:hover .row-a {
+      border-color: var(--gun-deep);
+      transform: translateX(-6px);
+    }
+  }
+  .row:focus-visible {
+    outline-offset: 0;
+  }
+  @media (max-width: 820px) {
+    .row {
+      grid-template-columns: 2.25rem minmax(0, 1fr) 44px;
+    }
+    .row-d {
+      grid-column: 2 / 3;
+      grid-row: 2;
+      font-size: 0.9375rem;
+    }
+    .row-a {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row::before,
+    .row-t,
+    .row-a {
+      transition: none;
+    }
+    .row:hover .row-t,
+    .row:hover .row-a {
+      transform: none;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .rows,
+    .rows li {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+</style>

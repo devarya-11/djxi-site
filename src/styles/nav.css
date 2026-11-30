@@ -1,0 +1,151 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 64px;
+  color: #fff;
+  background: color-mix(in srgb, var(--gun-deep) 70%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav {
+    background: var(--gun-deep);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav {
+    background: var(--gun-deep);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+.nav-in {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.links {
+  display: flex;
+  gap: 8px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: #e6e8ea;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.links a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.links a {
+  position: relative;
+}
+.links a[aria-current='page'] {
+  color: #fff;
+}
+.links a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--gold);
+}
+.menu-btn {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.menu {
+  position: fixed;
+  /* A native popover sits in the top layer; the fallback needs this to stay
+     above the page. */
+  z-index: 60;
+  inset: 72px 12px auto auto;
+  width: min(320px, calc(100vw - 24px));
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: var(--gun-deep);
+  color: #fff;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+/* Closed by default. Each open state gets its own rule: a browser that
+   doesn't know :popover-open drops only that rule, rather than the whole
+   selector (which would leave the menu open on every page). */
+.menu {
+  display: none;
+}
+.menu.is-open {
+  display: grid;
+  gap: 8px;
+}
+.menu:popover-open {
+  display: grid;
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .links {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+@media (prefers-contrast: more) {
+  .nav {
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+  }
+  .menu-btn,
+  .menu {
+    border-color: #fff;
+  }
+}
+.menu a[aria-current='page'] {
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+/* The bar stays put while the page under it changes. */
+.nav {
+  view-transition-name: nav;
+}

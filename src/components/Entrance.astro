@@ -1,0 +1,34 @@
+---
+// The homepage entrance: the DJXI mark builds, a gold line counts up to XI,
+// then the two halves of the screen part to reveal the hero. It plays once
+// per browser session, never with reduced motion, never blocks input, and any
+// key or tap skips it. The inline script in Base.astro decides whether it
+// plays (html.enter) before the first paint; the animation itself is CSS, so
+// it finishes even if the script below never loads.
+import '../styles/entrance.css';
+---
+
+<div class="entrance" id="entrance" aria-hidden="true">
+  <div class="ent-half ent-top"></div>
+  <div class="ent-half ent-bot"></div>
+  <div class="ent-core">
+    <p class="ent-mark">
+      <span class="ent-mask">
+        <span class="ent-dj">DJ</span>
+      </span>
+      <span class="ent-mask">
+        <span class="ent-xi">XI</span>
+      </span>
+    </p>
+    <div class="ent-meter">
+      <span class="ent-line"></span>
+      <span class="ent-count" id="entCount">
+        00
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/entrance.ts';
+</script>

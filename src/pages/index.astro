@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import WalkOut from '../components/WalkOut.astro';
+import Index from '../components/Index.astro';
+import { sameAs } from '../lib/site';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Devarya Jhunjhunwala',
+  url: new URL('/', Astro.site).href,
+  jobTitle: ['AMP Lead', 'Product and Growth Manager'],
+  worksFor: [
+    { '@type': 'Organization', name: 'Netcore Cloud' },
+    { '@type': 'Organization', name: 'Atrium Solutions' },
+  ],
+  address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Bath' },
+  ...(sameAs.length ? { sameAs } : {}),
+};
+---
+
+<Base
+  title="Devarya Jhunjhunwala, product and growth lead in Mumbai"
+  description="Devarya Jhunjhunwala leads AMP for Email at Netcore Cloud and runs product and growth for Prashnam's ventures. Based in Mumbai."
+  ogImage="/og/index.png"
+  jsonLd={[person]}
+  home
+  entrance
+>
+  <WalkOut />
+  <Hero />
+  <main id="main">
+    <Index />
+  </main>
+</Base>
