@@ -137,7 +137,7 @@ Deploys run from GitHub Actions, after type-check, lint, build, Playwright and L
 1. In Cloudflare, open Workers & Pages, then `djxi`, then Custom domains, then "Set up a custom domain".
 2. Enter the domain, for example `djxi.in` or `www.djxi.in`.
    - If the domain's DNS is already on Cloudflare, it adds the record for you.
-   - If it's somewhere else, add a `CNAME` from `www` to `djxi.pages.dev` at your DNS provider. A bare domain (no `www`) needs its nameservers moved to Cloudflare first; Cloudflare shows the two nameservers to use.
+   - If it's somewhere else, add a `CNAME` from `www` to `djxi-1z7.pages.dev` at your DNS provider. A bare domain (no `www`) needs its nameservers moved to Cloudflare first; Cloudflare shows the two nameservers to use.
 3. Wait for the domain to show as Active. The certificate is issued automatically.
 4. Set `siteUrl` in `src/content/site.json` to the domain, with `https://`, and push. Canonical URLs, share links, the sitemap, robots.txt and the RSS feed all read it.
 
@@ -146,7 +146,7 @@ Deploys run from GitHub Actions, after type-check, lint, build, Playwright and L
 Still open (also marked `[CONFIRM]` in the content files):
 
 - Bodies for the three draft posts (the welcome post is published).
-- A custom domain, later. The site runs on `https://djxi.pages.dev` for now. If you buy djxi.in (Cloudflare doesn't sell .in, so use another registrar), connect it as above and change `siteUrl`.
+- A custom domain, later. The site runs on `https://djxi-1z7.pages.dev` for now (Cloudflare added the suffix because `djxi.pages.dev` was taken). If you buy djxi.in (Cloudflare doesn't sell .in, so use another registrar), connect it as above and change `siteUrl`.
 
 Decided in November 2026:
 
