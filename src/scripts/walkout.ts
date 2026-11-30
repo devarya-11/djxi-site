@@ -103,8 +103,12 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
   let camZ = Z_START;
   let crowd: ReturnType<typeof makeCrowd>;
 
+  // Render scale. Canvas raster is most of the cost, so on a device that
+  // can't keep up the stadium drops to fewer pixels; the scene is soft and
+  // dark enough that it still reads the same.
+  let quality = 0.5;
   const size = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5) * quality;
     W = innerWidth;
     H = innerHeight;
     canvas.width = Math.round(W * dpr);
@@ -368,7 +372,25 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     setTimeout(clear, fast ? 500 : 1000);
   };
 
+  // Frame pacing: start at half scale (the dark tunnel mouth hides it), and
+  // step up to full once frames show the device keeps up easily. Slow
+  // devices never pay for full-size frames.
+  let last = 0;
+  let fast = 0;
+  const pace = (now: number) => {
+    if (last && quality < 1) {
+      fast = now - last < 20 ? fast + 1 : 0;
+      if (fast >= 8) {
+        quality = quality < 0.75 ? 0.75 : 1;
+        fast = 0;
+        size();
+      }
+    }
+    last = now;
+  };
+
   const frame = (now: number) => {
+    pace(now);
     if (!start) start = now;
     const t = (now - start) / 1000;
     const walking = easeInOut(t / WALK);
