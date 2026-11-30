@@ -91,3 +91,19 @@ test('the XI pitch and channel card render from site.json', async ({ page }) => 
     await expect(masala.getByRole('link')).toHaveCount(0);
   }
 });
+
+test('the sports tech lab lists each idea with a demo slot or video', async ({ page }) => {
+  await page.goto('/room/');
+  const lab = page.getByRole('region', { name: 'Sports tech lab' });
+  await expect(lab).toBeVisible();
+  const ideas = lab.locator('li.idea');
+  expect(await ideas.count()).toBeGreaterThan(0);
+  for (const idea of await ideas.all()) {
+    await expect(idea.getByRole('heading', { level: 3 })).toHaveCount(1);
+    const media = (await idea.locator('video').count()) + (await idea.locator('.idea-slot').count());
+    expect(media).toBe(1);
+  }
+  // Nothing in a card spills past its edge.
+  const over = await ideas.evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth).length);
+  expect(over).toBe(0);
+});

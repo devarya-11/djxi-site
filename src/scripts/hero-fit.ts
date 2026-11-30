@@ -34,9 +34,8 @@ if (hero && name) {
   // forcing a layout of the whole page at startup; the name is hidden in its
   // masks until .ready, so nothing visible jumps. If Archivo arrives later the
   // lines refit, and the per-line fallback metrics keep that to a few pixels.
-  // While the tunnel walk-out plays, the lede and buttons still fade in
-  // underneath (they're the LCP element), but the name holds in its masks
-  // and rises as the floodlight flare clears.
+  // While the tunnel walk-out plays, the name holds in its masks and rises
+  // as the floodlight flare clears.
   const walkOut = document.documentElement.classList.contains('walkout-on');
   if (walkOut) hero.classList.add('hold');
   const rise = () => {

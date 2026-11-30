@@ -1,18 +1,30 @@
 {
   "about": {
-    "lead": "I work where product strategy meets engineering, and I still ship code.",
+    "lead": "I'm DJ. I work in product and growth, close enough to the code that I still write a lot of it.",
     "paragraphs": [
-      "At Netcore Cloud I lead AMP for Email: interactive emails people can browse, book and pay in without leaving the inbox. I run a front-end and back-end team and advise enterprise clients on engagement and deliverability.",
-      "Since February 2026 I've also run product and growth at Atrium Solutions, working directly with the founder on Prashnam's ventures, including prashnam.ai, prashnam.org and NeoMails.",
-      "The thread through all of it is attention: why someone opens, acts and comes back. Sports tech is where I'm taking that next."
+      "At Netcore Cloud I lead AMP for Email: interactive emails people can browse, book and pay in without leaving the inbox. I run a front-end and back-end team, and I advise enterprise clients on what to build and how to get it delivered.",
+      "Since February 2026 I've also run product and growth at Atrium, working directly with the founder on a portfolio of early ventures: a prediction-market game, a forecasting tool, email monetisation, marketing automation and a digital card game.",
+      "The thread through all of it is attention: why someone opens, acts and comes back. Sports tech, and fan engagement in particular, is where I'm taking that next."
     ],
     "card": {
-      "role": "Product and growth, Mumbai",
+      "role": "Product and growth",
       "facts": [
-        { "label": "Focus", "value": "Product, growth, lifecycle" },
-        { "label": "Specialty", "value": "AMP for Email" },
-        { "label": "Currently", "value": "Netcore Cloud, Atrium Solutions" },
-        { "label": "Education", "value": "BSc, University of Bath" }
+        {
+          "label": "Focus",
+          "value": "Product, growth, lifecycle"
+        },
+        {
+          "label": "Specialty",
+          "value": "AMP for Email"
+        },
+        {
+          "label": "Currently",
+          "value": "Netcore Cloud, Atrium"
+        },
+        {
+          "label": "Education",
+          "value": "BSc, University of Bath"
+        }
       ]
     }
   },
@@ -20,17 +32,17 @@
     "roles": [
       {
         "title": "Product & Growth Manager",
-        "org": "Atrium Solutions",
+        "org": "Atrium",
         "start": "2026-02",
         "end": null,
-        "desc": "Product and growth for Atrium's ventures, Prashnam among them, reporting to the founder."
+        "desc": "Product and growth across a portfolio of early ventures, reporting to the founder."
       },
       {
         "title": "AMP Lead",
         "org": "Netcore Cloud, Deliverability Expert team, Mumbai",
         "start": "2022-11",
         "end": null,
-        "desc": "I own custom AMP HTML for enterprise clients from brief to send, lead a front-end and back-end team, and advise clients on AMP strategy and deliverability."
+        "desc": "I own custom AMP emails for enterprise clients from brief to send, lead a front-end and back-end team, and advise clients on AMP strategy and deliverability. 1,200+ projects for 150+ clients so far."
       },
       {
         "title": "Product & Project Manager",
@@ -53,8 +65,14 @@
         "school": "University of Bath",
         "detail": "BSc (Hons) Business, Management and Marketing, 2019 to 2022"
       },
-      { "school": "Jai Hind College, Mumbai", "detail": "HSC, Commerce" },
-      { "school": "The Cathedral and John Connon School, Mumbai", "detail": "" }
+      {
+        "school": "Jai Hind College, Mumbai",
+        "detail": "HSC, Commerce"
+      },
+      {
+        "school": "The Cathedral and John Connon School, Mumbai",
+        "detail": ""
+      }
     ]
   }
 }

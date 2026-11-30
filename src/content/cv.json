@@ -3,24 +3,36 @@
   "headline": "Product & Growth Manager · AMP for Email Lead",
   "location": "Mumbai, India",
   "updated": "2026-11",
-  "summary": "Product and growth manager with four years in martech. I lead AMP for Email at Netcore Cloud, where revenue grew 300% from FY23–24 to FY24–25, and since February 2026 I also run product and growth for Atrium's ventures, reporting to founder Rajesh Jain. I pair client-facing delivery with hands-on technical depth. Focus: lifecycle marketing, retention, personalisation and CRM.",
+  "summary": "Product and growth manager with four years in martech. I lead AMP for Email at Netcore Cloud, where revenue grew 300% from FY23–24 to FY24–25, and since February 2026 I also run product and growth for a portfolio of early ventures at Atrium, reporting to the founder. I pair client-facing delivery with hands-on technical depth. Focus: lifecycle marketing, retention, personalisation and CRM.",
   "highlights": [
-    { "value": "300%", "label": "revenue growth, FY23–24 to FY24–25" },
-    { "value": "1,200+", "label": "AMP email projects delivered" },
-    { "value": "150+", "label": "clients worldwide" },
-    { "value": "6", "label": "regions, from India to North America" }
+    {
+      "value": "300%",
+      "label": "revenue growth, FY23–24 to FY24–25"
+    },
+    {
+      "value": "1,200+",
+      "label": "AMP email projects delivered"
+    },
+    {
+      "value": "150+",
+      "label": "clients worldwide"
+    },
+    {
+      "value": "6",
+      "label": "regions, from India to North America"
+    }
   ],
   "roles": [
     {
       "title": "Product & Growth Manager",
-      "org": "Atrium Solutions",
+      "org": "Atrium",
       "place": "Mumbai",
       "start": "2026-02",
       "end": null,
       "bullets": [
-        "Run product and growth across Atrium's ventures, working directly with founder Rajesh Jain. Prashnam now sits under Atrium.",
-        "Portfolio: **Tumbelo** (marketing automation), **Albumyst** (digital trading card game), **WePredict / prashnam.org** (prediction market game) and **NeoMails** (email monetisation).",
-        "Work on a forecasting and decision-intelligence collaboration with RANE, and on Progeny and Emergic."
+        "Run product and growth across a portfolio of early ventures, working directly with the founder.",
+        "Portfolio: a live **prediction-market game**, a **forecasting and prediction tool** built with an outside research partner, **email monetisation** formats with checkout inside the email, a **marketing-automation** product and a **digital trading-card game**.",
+        "On the prediction-market game, run market resolution, redesigns and compliance."
       ]
     },
     {
@@ -67,7 +79,7 @@
       "start": "2022-03",
       "end": "2022-06",
       "bullets": [
-        "Supported the PNC Financial Services Group relationship, assisted investment consultants with client transactions and researched cryptocurrency markets."
+        "Supported a major US bank client relationship, assisted investment consultants with client transactions and researched cryptocurrency markets."
       ]
     },
     {
@@ -96,12 +108,18 @@
       "group": "Product & growth",
       "items": ["Product management", "Lifecycle marketing", "Retention", "Personalisation", "CRM"]
     },
-    { "group": "Email", "items": ["AMP for Email", "Interactive email", "Deliverability"] },
+    {
+      "group": "Email",
+      "items": ["AMP for Email", "Interactive email", "Deliverability"]
+    },
     {
       "group": "Delivery",
       "items": ["Stakeholder management", "Client consulting", "Scrum", "Kanban", "ClickUp", "Trello"]
     },
-    { "group": "Tools", "items": ["Figma", "Canva", "Pencil", "AMP Playground", "ChatGPT"] }
+    {
+      "group": "Tools",
+      "items": ["Figma", "Canva", "Pencil", "AMP Playground", "ChatGPT"]
+    }
   ],
   "education": [
     {
@@ -109,15 +127,38 @@
       "school": "University of Bath, UK",
       "years": "2019 – 2022"
     },
-    { "award": "HSC, Commerce", "school": "Jai Hind College, Mumbai", "years": "2019" },
-    { "award": "ICSE", "school": "The Cathedral & John Connon School, Mumbai", "years": "2017" }
+    {
+      "award": "HSC, Commerce",
+      "school": "Jai Hind College, Mumbai",
+      "years": "2019"
+    },
+    {
+      "award": "ICSE",
+      "school": "The Cathedral & John Connon School, Mumbai",
+      "years": "2017"
+    }
   ],
   "languages": [
-    { "name": "English", "level": "Fluent" },
-    { "name": "Hindi", "level": "Fluent" },
-    { "name": "French", "level": "Basic" },
-    { "name": "Spanish", "level": "Basic" },
-    { "name": "Marathi", "level": "Basic" }
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Hindi",
+      "level": "Fluent"
+    },
+    {
+      "name": "French",
+      "level": "Basic"
+    },
+    {
+      "name": "Spanish",
+      "level": "Basic"
+    },
+    {
+      "name": "Marathi",
+      "level": "Basic"
+    }
   ],
   "interests": "Football, rugby and sport; fitness and mental wellness; film and media analysis; writing; gaming."
 }

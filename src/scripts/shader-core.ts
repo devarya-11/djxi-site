@@ -1,7 +1,8 @@
-// "Nardo paint" shader, shared by the worker and the main-thread fallback.
-// Domain-warped fbm gives a metallic normal; the pointer is the light, with a
-// silver specular and a faint gold tint, a royal glow bottom-left, a darker
-// bottom edge for text contrast, and a little grain. GLSL ported as-is.
+// "Brushed gunmetal" shader, shared by the worker and the main-thread
+// fallback. Fine horizontal grain like a brushed metal plate, a broad nardo
+// sheen top right, and an anisotropic highlight band that follows the
+// pointer (the light) with a faint gold edge. Darker at the bottom so the
+// name reads. Deliberately still and solid: no flowing, liquid motion.
 
 export const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 export const FRAG = `precision mediump float;
@@ -9,22 +10,19 @@ uniform vec2 R;uniform float T;uniform vec2 M;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
 return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
-float field(vec2 p,vec2 q,float t){return fbm(p*1.1+q*1.7+vec2(t*.6,-t*.4));}
 void main(){
-vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;float t=T*.035;
-vec2 q=vec2(fbm(p*1.3+t),fbm(p*1.3-t+3.1));
-float f=field(p,q,t),fx=field(p+vec2(.012,0.),q,t),fy=field(p+vec2(0.,.012),q,t);
-vec3 N=normalize(vec3((f-fx)*16.,(f-fy)*16.,1.));
-vec3 L=normalize(vec3(M-p,.85));
-float d=max(dot(N,L),0.);float s=pow(max(dot(reflect(-L,N),vec3(0.,0.,1.)),0.),26.);
-vec3 nardo=vec3(.431,.443,.455),gun=vec3(.157,.196,.227),gold=vec3(.996,.745,.063),royal=vec3(0.,.322,.624);
-vec3 c=mix(gun,nardo,smoothstep(.22,.72,f))*(.74+.36*d);
-c+=s*mix(vec3(.92,.94,.96),gold,.22)*.26;
-c+=royal*.26*smoothstep(1.15,0.,length(p-vec2(-.95,-.6)));
-c+=gold*.035*smoothstep(.7,0.,length(p-M));
-c*=mix(.74,1.,smoothstep(0.,.7,uv.y));
-c+=(h(gl_FragCoord.xy+fract(T))-.5)*.022;
+vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
+float g=n(vec2(p.x*3.,p.y*420.))*.5+n(vec2(p.x*9.,p.y*900.))*.35+n(vec2(p.x*1.2,p.y*60.))*.15;
+vec3 gun=vec3(.157,.196,.227),deep=vec3(.106,.137,.165),nardo=vec3(.431,.443,.455),gold=vec3(.831,.686,.216);
+vec3 c=mix(deep,gun,smoothstep(-.1,.9,uv.y));
+c+=nardo*.32*smoothstep(1.25,0.,length(p-vec2(.75,.55)));
+c*=.95+.1*g;
+float drift=sin(T*.05)*.08;
+float band=exp(-pow((p.y-M.y-drift)*3.2,2.))*exp(-pow((p.x-M.x)*.9,2.));
+c+=vec3(.78,.8,.82)*band*(.07+.07*g);
+c+=gold*.05*exp(-pow((p.y-M.y-drift)*9.,2.))*smoothstep(1.2,0.,abs(p.x-M.x));
+c*=mix(.72,1.,smoothstep(0.,.65,uv.y));
+c+=(h(gl_FragCoord.xy+fract(T))-.5)*.018;
 gl_FragColor=vec4(c,1.);}`;
 
 export const SCALE = 0.55;

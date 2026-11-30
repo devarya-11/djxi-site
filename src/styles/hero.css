@@ -3,13 +3,15 @@
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
-  color: #fff;
+  color: var(--nardo-name);
   overflow: hidden;
   isolation: isolate;
+  /* Brushed gunmetal. The shader (hero-shader.ts) adds the grain and the
+     moving light; this is what shows before it starts, or without WebGL. */
   background:
-    radial-gradient(110% 80% at 85% 5%, #8e9296 0%, transparent 55%),
-    radial-gradient(80% 70% at 0% 100%, color-mix(in srgb, var(--royal) 45%, transparent), transparent 62%),
-    linear-gradient(180deg, var(--nardo), #4c5054);
+    radial-gradient(90% 70% at 88% 8%, rgba(142, 146, 150, 0.42) 0%, transparent 60%),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--gun) 0%, var(--gun-deep) 100%);
 }
 .hero-gl {
   position: absolute;
@@ -26,14 +28,19 @@
 .hero-in {
   width: min(100% - 2 * var(--gutter), 1200px);
   margin-inline: auto;
-  padding: 112px 0 clamp(28px, 6vh, 64px);
+  position: relative;
+  /* Room under the name for the down arrow. */
+  padding: 112px 0 clamp(92px, 13vh, 132px);
 }
 .name {
   font-weight: 900;
   /* Unhinted glyphs, so width scales linearly with font size and the fit is exact on Linux too. */
   text-rendering: geometricPrecision;
-  margin: 0 0 clamp(20px, 3.5vh, 36px);
-  text-shadow: 0 2px 40px rgba(10, 14, 18, 0.2);
+  margin: 0;
+  color: var(--nardo-name);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 40px rgba(10, 14, 18, 0.35);
 }
 .line {
   display: block;
@@ -68,10 +75,8 @@
 .js .hero.done .line {
   overflow: visible;
 }
-/* The one orchestrated entrance: the name rises out of its masks while the
-   lede and buttons fade in. hero-fit.ts adds .ready on the first frame. The
-   fade starts with the rise, not after it: the lede is the page's LCP
-   element, and Lighthouse counts it from the first frame it shows. */
+/* The one orchestrated entrance: the name rises out of its masks.
+   hero-fit.ts adds .ready on the first frame. */
 .js .fit {
   transform: translateY(112%);
 }
@@ -87,29 +92,32 @@
   transform: translateY(112%);
   transition: none;
 }
-.hero-foot {
+.hero-down {
+  position: absolute;
+  right: 0;
+  bottom: clamp(24px, 4vh, 48px);
   display: grid;
-  grid-template-columns: minmax(0, 40rem) auto;
-  gap: 24px 48px;
-  align-items: end;
-  justify-content: space-between;
-}
-.lede {
-  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
-  line-height: 1.45;
-  max-width: 40ch;
-  text-shadow: 0 1px 18px rgba(10, 14, 18, 0.3);
-}
-.js .hero-foot {
-  opacity: 0;
-  transform: translateY(12px);
-}
-.js .hero.ready .hero-foot {
-  opacity: 1;
-  transform: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--gold);
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s var(--ease);
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s var(--ease);
+}
+.hero-down:hover {
+  background: var(--gold);
+  color: var(--gun-deep);
+}
+.js .hero-down {
+  opacity: 0;
+}
+.js .hero.done .hero-down {
+  opacity: 1;
+  transition: opacity 0.6s ease;
 }
 /* If the script never runs, show everything anyway. */
 @keyframes hero-failsafe {
@@ -119,13 +127,8 @@
   }
 }
 .js .hero:not(.ready) .fit,
-.js .hero:not(.ready) .hero-foot {
+.js .hero:not(.ready) .hero-down {
   animation: hero-failsafe 0.6s var(--ease) 2.5s forwards;
-}
-@media (max-width: 760px) {
-  .hero-foot {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ball and goal */
@@ -200,7 +203,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .js .fit,
-  .js .hero-foot {
+  .js .hero-down {
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;

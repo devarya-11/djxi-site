@@ -11,9 +11,16 @@
   --ink: #1b2127;
   --ink-2: #3a434a;
   --rule: #dee0e2;
+  /* Royal blue stays for the Real Madrid corners only (tunnel, games). */
   --royal: #00529f;
-  --gold: #febe10;
+  /* Real Madrid gold: the metallic crest gold, not the bright kit yellow. */
+  --gold: #d4af37;
+  --gold-hi: #e2c163;
   --gold-ink: #6b4e00;
+  /* The light sections: a pale nardo rather than white. */
+  --mist: #dfe1e2;
+  /* The hero name. Nardo, lifted a touch to stay legible on gunmetal. */
+  --nardo-name: #8f9396;
 
   --sans: 'Archivo', 'Archivo Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --read: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;

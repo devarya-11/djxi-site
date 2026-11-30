@@ -71,7 +71,7 @@ ol[role='list'] {
   border-radius: 6px;
 }
 .sec-white :focus-visible {
-  outline-color: var(--royal);
+  outline-color: var(--gun);
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -123,7 +123,7 @@ html:has(dialog[open]) {
   color: var(--gun-deep);
 }
 .btn-gold:hover {
-  background: #ffd24d;
+  background: var(--gold-hi);
 }
 .btn-line {
   border-color: rgba(255, 255, 255, 0.75);
@@ -180,7 +180,7 @@ html:has(dialog[open]) {
   padding-block: clamp(72px, 10vw, 128px);
 }
 .sec-white {
-  background: #fff;
+  background: var(--mist);
   color: var(--ink);
 }
 .sec-gun {
@@ -192,7 +192,7 @@ html:has(dialog[open]) {
   color: #fff;
 }
 .sec-deep {
-  background: radial-gradient(70% 45% at 50% 0%, rgba(0, 82, 159, 0.32), transparent 70%), var(--gun-deep);
+  background: radial-gradient(70% 45% at 50% 0%, rgba(110, 113, 116, 0.38), transparent 70%), var(--gun-deep);
   color: #fff;
 }
 .h2 {
@@ -330,7 +330,7 @@ html:has(dialog[open]) {
   background: currentColor;
 }
 .sec-white .pnum {
-  color: var(--royal);
+  color: var(--gun);
 }
 /* Gold fails contrast on the mid-grey sections. */
 .sec-nardo .pnum {

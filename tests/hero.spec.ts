@@ -79,7 +79,7 @@ test('clicking the ball increments the tally and stores it', async ({ page }) =>
   await page.evaluate(() => localStorage.removeItem('djxi_egg'));
   await page.reload();
   const ball = page.getByRole('button', {
-    name: 'Kick the XI ball into the goal',
+    name: 'Kick the DJ ball into the goal',
   });
   await expect(ball).toBeVisible({ timeout: 5000 });
   await ball.click();
@@ -94,7 +94,7 @@ test('clicking the ball increments the tally and stores it', async ({ page }) =>
   await expect(page.locator('#eggTally')).toHaveText('2');
 });
 
-test('with JavaScript off, the name and buttons still show', async ({ browser }) => {
+test('with JavaScript off, the name and the down arrow still show', async ({ browser }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 1024, height: 800 },
@@ -102,7 +102,7 @@ test('with JavaScript off, the name and buttons still show', async ({ browser })
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Devarya\s+Jhunjhunwala/);
-  await expect(page.getByRole('link', { name: 'See projects' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Skip to the contents' })).toBeVisible();
   await expect(page.locator('#eggBall')).toBeHidden();
   await context.close();
 });

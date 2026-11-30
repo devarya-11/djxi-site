@@ -48,7 +48,7 @@ The CSP and the security headers only apply to a production build, so check them
   - It plays on every visit to the homepage, including a click on the DJXI mark. Add `?nointro` to the address to skip it.
   - It never plays with reduced motion, when arriving on a `#section` link, or on any page but the homepage.
   - Any key, click, tap or scroll skips it, and so does the Skip intro button.
-  - It doesn't move the LCP: the lede and buttons fade in underneath from the first frame, and the canvas only starts drawing once that paint and the fonts are done. Until then the overlay shows a still CSS glow at the end of the tunnel. The name waits in its masks and rises as the flare clears.
+  - It doesn't move the LCP: the canvas only starts drawing once the page has loaded and the fonts are ready. Until then the overlay shows a still CSS glow at the end of the tunnel. The name waits in its masks and rises as the flare clears.
 - `src/components/` holds one Astro component per section. Games live in `src/components/games/<id>/`.
 - `src/scripts/` holds the small client modules: name fit, ball and goal, shader (in a Web Worker), tabs, hosted games, penalty game, dialogs, project filter and nav.
 - `src/styles/` holds the design tokens, fonts and base styles.
@@ -99,7 +99,7 @@ Measured with Lighthouse on the mobile preset (simulated slow 4G, mid-tier CPU) 
 
 What keeps these numbers down:
 
-- **The LCP element is the hero lede.** Lighthouse counts it from the first frame of its fade, so the fade starts together with the name's rise, not after it.
+- **The hero is the name alone**, in nardo grey on brushed gunmetal. The brushed-metal shader (shader-core.ts) adds grain and a light band that follows the pointer; the CSS gradient behind it is the fallback.
 - **First load fetches two small Archivo files:** a 52 KB core subset with the characters the copy uses, and a 1.7 KB file holding only ₹. `pnpm fonts` rebuilds both from the Fontsource files. The full Fontsource files stay declared as fallbacks, so any other character still renders in Archivo; it just costs the bigger download when it first appears.
 - **Newsreader waits:** the poster card labels switch to it once the card fan nears the viewport.
 - **The shader runs in a Web Worker** and starts after the page has loaded.
@@ -152,7 +152,7 @@ Decided in November 2026:
 
 - LinkedIn links to the profile from your CV.
 - The Real Madrid Masala card links to the YouTube channel.
-- prashnam.org, prashnam.ai and NeoMails don't link out for now.
+- Project descriptions stay general: no client, partner or product codenames.
 - Netcore client names stay off the site.
 - Analytics stay off.
 - Email me buttons go to devaryaxi@gmail.com.

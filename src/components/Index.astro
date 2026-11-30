@@ -20,12 +20,12 @@ const teasers: Record<PageId, string> = {
   cv: 'The full CV, with a one-click PDF download.',
   projects: `${cap(count(projects.length))} projects across ${list(orgsOf(projects))}.`,
   games: `${cap(count(site.games.length))} games, all playable right in the browser.`,
-  room: 'Writing on Real Madrid, my XI and the Real Madrid Masala channel.',
+  room: 'Writing on Real Madrid, my XI, and a sports tech lab of ideas in progress.',
   contact: 'Product, growth or sports tech. Email is the quickest way.',
 };
 ---
 
-<section class="index" aria-labelledby="h-index">
+<section class="index" id="contents" aria-labelledby="h-index">
   <div class="wrap">
     <h2 class="index-k" id="h-index">
       Contents

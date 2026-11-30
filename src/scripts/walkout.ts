@@ -50,7 +50,7 @@ const rgb = (c: RGB, k = 1, tint: RGB = [0, 0, 0], tk = 0) =>
 
 // A fixed crowd, so the stands don't shimmer between frames. Fans are
 // bucketed by colour and brightness so each bucket is one fill per frame.
-const CROWD_COLOURS = ['#e9edf2', '#9fb3c8', '#febe10', '#00529f', '#cbced0', '#5c6670'];
+const CROWD_COLOURS = ['#e9edf2', '#9fb3c8', '#d4af37', '#00529f', '#cbced0', '#5c6670'];
 const CROWD_ALPHAS = [0.2, 0.35, 0.5];
 type Fan = { x: number; y: number; z: number };
 const makeCrowd = () => {
@@ -422,10 +422,9 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
   wrap.addEventListener('click', () => end(true));
   skipBtn?.addEventListener('click', () => end(true));
 
-  // Hold the first frame back until the hero underneath has had its largest
-  // paint, so drawing the stadium never delays the page's LCP. The lede
-  // repaints when Archivo arrives, so wait for the fonts as well. Until then
-  // the overlay shows a still CSS glow at the end of the tunnel.
+  // Hold the first frame back until the page has loaded and the fonts are
+  // in, so drawing the stadium never competes with the first paint. Until
+  // then the overlay shows a still CSS glow at the end of the tunnel.
   let started = false;
   const go = () => {
     if (started) return;
@@ -435,27 +434,11 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     wrap.classList.add('drawing');
     if (!ended) raf = requestAnimationFrame(frame);
   };
-  const painted = new Promise<void>((resolve) => {
-    if (!PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')) {
-      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-      return;
-    }
-    new PerformanceObserver((list, obs) => {
-      if (
-        list
-          .getEntries()
-          .some((e) => (e as PerformanceEntry & { element?: Element }).element?.closest('.hero'))
-      ) {
-        obs.disconnect();
-        resolve();
-      }
-    }).observe({ type: 'largest-contentful-paint', buffered: true });
+  const loaded = new Promise<void>((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else addEventListener('load', () => resolve(), { once: true });
   });
-  const foot = document.querySelector('.hero-foot');
-  const faded = new Promise<void>((resolve) => {
-    foot?.addEventListener('transitionend', () => resolve(), { once: true });
-  });
-  void Promise.all([painted, document.fonts?.ready, faded]).then(() =>
+  void Promise.all([loaded, document.fonts?.ready]).then(() =>
     requestAnimationFrame(() => requestAnimationFrame(go)),
   );
   setTimeout(go, 2000);

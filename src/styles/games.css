@@ -97,7 +97,7 @@
   align-items: center;
   padding: clamp(24px, 4vw, 48px);
   min-height: 560px;
-  background: radial-gradient(60% 60% at 28% 45%, rgba(254, 190, 16, 0.12), transparent 70%), #1f2430;
+  background: radial-gradient(60% 60% at 28% 45%, rgba(212, 175, 55, 0.12), transparent 70%), #1f2430;
 }
 .fan {
   position: relative;

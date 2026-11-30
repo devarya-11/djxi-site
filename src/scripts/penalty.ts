@@ -69,7 +69,7 @@ if (canvas && ctx) {
     over: ['Skied it over the bar.', 'Into row Z.', 'Too much on it. Over.'],
   };
   const big: Record<Kind, [string, string]> = {
-    goal: ['GOAL', '#FEBE10'],
+    goal: ['GOAL', '#D4AF37'],
     save: ['SAVED', '#7FB2FF'],
     wide: ['WIDE', '#FF8FA0'],
     over: ['OVER', '#FF8FA0'],
@@ -136,7 +136,7 @@ if (canvas && ctx) {
       ripple = 20;
       Sound.goal();
       if (!still) {
-        const colours = ['#FEBE10', '#00529F', '#FFFFFF', '#E4C375'];
+        const colours = ['#D4AF37', '#00529F', '#FFFFFF', '#E4C375'];
         for (let i = 0; i < 90; i++) {
           confetti.push({
             x: ball.x,
@@ -265,7 +265,7 @@ if (canvas && ctx) {
     c.fillStyle = '#2B6FD4';
     roundRect(keeper.x - keeper.w / 2, ky, keeper.w, keeper.h, 8);
     c.fill();
-    c.fillStyle = '#FEBE10';
+    c.fillStyle = '#D4AF37';
     c.fillRect(keeper.x - keeper.w / 2, ky, keeper.w, 6);
     c.fillStyle = 'rgba(255,255,255,.88)';
     c.beginPath();
@@ -276,7 +276,7 @@ if (canvas && ctx) {
     if (state === 'aim' && (aim.drag || aim.kb)) {
       c.save();
       c.setLineDash([6, 7]);
-      c.strokeStyle = 'rgba(254,190,16,.9)';
+      c.strokeStyle = 'rgba(212,175,55,.9)';
       c.lineWidth = 2;
       const len = 40 + aim.power * 150;
       c.beginPath();
@@ -286,7 +286,7 @@ if (canvas && ctx) {
       c.restore();
       c.fillStyle = 'rgba(255,255,255,.16)';
       c.fillRect(ball.x - 40, ball.y + 26, 80, 6);
-      c.fillStyle = aim.power > 0.85 ? '#EE324E' : '#FEBE10';
+      c.fillStyle = aim.power > 0.85 ? '#EE324E' : '#D4AF37';
       c.fillRect(ball.x - 40, ball.y + 26, 80 * aim.power, 6);
     }
 
@@ -326,7 +326,7 @@ if (canvas && ctx) {
     }
     c.globalAlpha = 1;
     if (flash > 0) {
-      c.fillStyle = `rgba(254,190,16,${flash / 60})`;
+      c.fillStyle = `rgba(212,175,55,${flash / 60})`;
       c.fillRect(0, 0, W, H);
     }
     if (state === 'result' && kind) {

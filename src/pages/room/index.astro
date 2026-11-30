@@ -1,16 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Room from '../../components/Room.astro';
+import SportsLab from '../../components/SportsLab.astro';
 import Dialogs from '../../components/Dialogs.astro';
 ---
 
 <Base
   title="Real Madrid Room, Devarya Jhunjhunwala"
-  description="Real Madrid writing from Devarya Jhunjhunwala: a best XI, tactics and match takes."
+  description="Real Madrid writing from Devarya Jhunjhunwala, plus his sports tech lab: a best XI, tactics, match takes and ideas in progress."
   current="room"
 >
   <main id="main" class="page page-room">
     <Room />
+    <SportsLab />
   </main>
   <Dialogs />
 </Base>

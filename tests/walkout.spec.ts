@@ -73,6 +73,6 @@ test('with JavaScript off, nothing covers the page', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(overlay(page)).toBeHidden();
-  await expect(page.getByRole('link', { name: 'See projects' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Skip to the contents' })).toBeVisible();
   await context.close();
 });

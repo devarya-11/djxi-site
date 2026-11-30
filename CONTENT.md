@@ -21,7 +21,7 @@ order: 7
 ---
 ```
 
-- `org` is the organisation. Netcore, Prashnam and Personal already exist; any new name gets its own filter button.
+- `org` is the organisation. Atrium and Netcore already exist; any new name gets its own filter button.
 - `status` is `live`, `building` or `internal`.
 - `desc` is optional. Leave it out and only the title shows.
 - `url` is optional. When it's set, the row gets a Visit button that opens the link in a new tab.
@@ -79,3 +79,13 @@ The game file only downloads when someone presses Play.
 ## Change the About or Work copy
 
 Edit `src/content/profile.json`. Dates use `YYYY-MM`, like `2026-02`. An `end` of `null` shows as "to now".
+
+## Sports tech lab (`src/content/lab.json`)
+
+The lab sits at the bottom of the Real Madrid Room. Each idea has:
+
+- `title`, `tags`, `status` (`Idea`, `Building` or `Demo`), `summary`, `how` and an optional list of `questions` shown as "What it would change".
+- `video`: leave it `""` to show the "Demo video coming soon" box. To add a demo, put the file in `public/lab/` (for example `public/lab/rule-lab.mp4`, MP4 or WebM) and set `"video": "/lab/rule-lab.mp4"`.
+- `link`: an optional `https://` link to a live demo or write-up, shown as "See the demo".
+
+The first idea in the list gets the large card.

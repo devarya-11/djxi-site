@@ -14,7 +14,7 @@ type Child = Node | string;
 const W = 1200;
 const H = 630;
 const PAD = 72;
-const GOLD = '#FEBE10';
+const GOLD = '#D4AF37';
 
 // Printable ASCII plus the typographic marks the copy uses.
 const GLYPHS = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('') + '‘’“”–—…₹éáíóúñ';
@@ -105,9 +105,10 @@ export function homeImage() {
   return render(
     frame(
       {
-        backgroundColor: '#6E7174',
+        backgroundColor: '#28323A',
         backgroundImage:
-          'radial-gradient(circle at 0% 100%, rgba(0,82,159,0.5) 0%, rgba(0,82,159,0) 55%), linear-gradient(180deg, #6E7174 0%, #4C5054 100%)',
+          'radial-gradient(circle at 85% 0%, rgba(142,146,150,0.45) 0%, rgba(142,146,150,0) 55%), linear-gradient(180deg, #36424B 0%, #1B232A 100%)',
+        color: '#8F9396',
       },
       [
         mark(44),
@@ -144,7 +145,8 @@ export function postImage(post: { title: string; category: string }) {
     frame(
       {
         backgroundColor: '#1B232A',
-        backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(0,82,159,0.45) 0%, rgba(0,82,159,0) 60%)',
+        backgroundImage:
+          'radial-gradient(circle at 50% 0%, rgba(110,113,116,0.5) 0%, rgba(110,113,116,0) 60%)',
       },
       [
         el({ justifyContent: 'space-between', alignItems: 'center', width: '100%' }, [

@@ -1,0 +1,65 @@
+{
+  "title": "Sports tech lab",
+  "intro": "Ideas I'm building to show how I'd use product, data and AI in sport. Each one gets a working demo here as it's ready.",
+  "ideas": [
+    {
+      "id": "rule-lab",
+      "title": "Rule lab: what if throw-ins were kick-ins?",
+      "tags": ["AI", "Simulation", "Data viz"],
+      "status": "Idea",
+      "summary": "Use AI to model a proposed rule change on real match data and show what it does to the game, starting with replacing throw-ins with kick-ins.",
+      "how": "Take tracking and event data, replay each throw-in as a kick-in with a model of where the ball would go, then animate the before and after on a 2D pitch.",
+      "questions": [
+        "Do attacking restarts near the box turn into set-piece chances?",
+        "Does the long-throw specialist disappear, and who replaces them?",
+        "Does play get faster or slower once teams set up for each restart?"
+      ],
+      "video": "",
+      "link": ""
+    },
+    {
+      "id": "matchday-inbox",
+      "title": "Matchday in the inbox",
+      "tags": ["Fan engagement", "Interactive email"],
+      "status": "Idea",
+      "summary": "A matchday email that stays live: line-ups, a predictor, polls and tickets, all updating inside the inbox without opening an app.",
+      "how": "Built on AMP for Email, which I already ship for 150+ clients, wired to a live match feed.",
+      "questions": [],
+      "video": "",
+      "link": ""
+    },
+    {
+      "id": "prediction-league",
+      "title": "Fan prediction league",
+      "tags": ["Fan engagement", "Retention"],
+      "status": "Idea",
+      "summary": "A free-to-play prediction game for a club or league that gives fans a reason to come back between matches, not only on matchday.",
+      "how": "Borrows the mechanics I run on a live prediction-market game: quick calls, fair resolution, streaks and leaderboards.",
+      "questions": [],
+      "video": "",
+      "link": ""
+    },
+    {
+      "id": "churn-radar",
+      "title": "Churn radar for sports streaming",
+      "tags": ["AI", "Retention"],
+      "status": "Idea",
+      "summary": "Spot which subscribers are about to leave when a tournament ends, and give each one a reason to stay before they cancel.",
+      "how": "A churn model on viewing behaviour, paired with lifecycle messaging: the retention work I do every day, pointed at sport.",
+      "questions": [],
+      "video": "",
+      "link": ""
+    },
+    {
+      "id": "tactics-in-30",
+      "title": "Tactics in 30 seconds",
+      "tags": ["AI", "Video"],
+      "status": "Idea",
+      "summary": "Turn a match's key moments into 30-second tactical explainers, ready for Shorts and Reels.",
+      "how": "Event data picks the moments, a template draws the shapes, and I write the voice-over. It grows out of my Real Madrid Shorts channel.",
+      "questions": [],
+      "video": "",
+      "link": ""
+    }
+  ]
+}

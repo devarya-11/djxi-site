@@ -14,7 +14,9 @@ const hasPicks = xi.players.some((p) => p.name);
       <PageTitle page="room" id="h-room">
         Real Madrid Room
       </PageTitle>
-      <p class="intro">Where I write about Real Madrid: the XI I'd pick, the tactics, the match takes.</p>
+      <p class="intro">
+        Where I write about Real Madrid, and where I build sports tech ideas. <a href="#lab">See the lab</a>.
+      </p>
     </div>
     <div class="room-grid">
       <div class="posts">
@@ -107,6 +109,11 @@ const hasPicks = xi.players.some((p) => p.name);
 </script>
 
 <style is:global>
+  .room .intro a {
+    color: var(--gold);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
   .room {
     content-visibility: auto;
     contain-intrinsic-size: auto 1500px;
@@ -135,7 +142,7 @@ const hasPicks = xi.players.some((p) => p.name);
   }
   .post.lead {
     padding: 28px;
-    background: linear-gradient(160deg, rgba(0, 82, 159, 0.3), rgba(255, 255, 255, 0.03));
+    background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), rgba(255, 255, 255, 0.03));
   }
   .post-cat {
     color: var(--gold);
