@@ -1,31 +1,47 @@
-// "Brushed gunmetal" shader, shared by the worker and the main-thread
-// fallback. Fine horizontal grain like a brushed metal plate, a broad nardo
-// sheen top right, and an anisotropic highlight band that follows the
-// pointer (the light) with a faint gold edge. Darker at the bottom so the
-// name reads. Deliberately still and solid: no flowing, liquid motion.
+// "Contour field" shader, shared by the worker and the main-thread fallback.
+// Hairline contour lines, like a topographic map, drawn through a slowly
+// drifting noise field in nardo on gunmetal. They wrap around a gold eclipse
+// halo top right, and the pointer is a gravity well that pulls the lines into
+// rings around it. Every fifth line is a little brighter, as on a survey map.
+// The lines fade out low down so the name reads.
 
 export const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-export const FRAG = `precision mediump float;
+export const FRAG = `#extension GL_OES_standard_derivatives : enable
+precision mediump float;
 uniform vec2 R;uniform float T;uniform vec2 M;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
 return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}
+float field(vec2 p,vec2 H){
+vec2 q=p*1.3+vec2(T*.013,-T*.009);
+float v=n(q)*.62+n(q*2.07+3.7)*.26+n(q*4.3-1.3)*.12;
+vec2 d=p-M-.06*vec2(sin(T*.31),cos(T*.23));v+=(.5+.08*sin(T*.5))*exp(-dot(d,d)*8.);
+v+=.42*smoothstep(.8,0.,length(p-H));
+return v;}
 void main(){
 vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
-float g=n(vec2(p.x*3.,p.y*420.))*.5+n(vec2(p.x*9.,p.y*900.))*.35+n(vec2(p.x*1.2,p.y*60.))*.15;
-vec3 gun=vec3(.157,.196,.227),deep=vec3(.106,.137,.165),nardo=vec3(.431,.443,.455),gold=vec3(.831,.686,.216);
-vec3 c=mix(deep,gun,smoothstep(-.1,.9,uv.y));
-c+=nardo*.32*smoothstep(1.25,0.,length(p-vec2(.75,.55)));
-c*=.95+.1*g;
-float drift=sin(T*.05)*.08;
-float band=exp(-pow((p.y-M.y-drift)*3.2,2.))*exp(-pow((p.x-M.x)*.9,2.));
-c+=vec3(.78,.8,.82)*band*(.07+.07*g);
-c+=gold*.05*exp(-pow((p.y-M.y-drift)*9.,2.))*smoothstep(1.2,0.,abs(p.x-M.x));
-c*=mix(.72,1.,smoothstep(0.,.65,uv.y));
-c+=(h(gl_FragCoord.xy+fract(T))-.5)*.018;
+vec2 H=vec2(min(.48,.5*R.x/R.y-.14),.25);
+vec3 gun=vec3(.157,.196,.227),deep=vec3(.094,.122,.149),nardo=vec3(.431,.443,.455),gold=vec3(.831,.686,.216);
+float r=length(p-H);
+vec3 c=mix(deep,gun,smoothstep(-.1,.95,uv.y));
+c+=nardo*.16*smoothstep(1.1,0.,r);
+float v=field(p,H)*24.;
+float w=fwidth(v);
+float d=abs(fract(v+.5)-.5);
+float line=1.-smoothstep(0.,w*1.25,d);
+float major=1.-step(.5,mod(floor(v+.5),5.));
+vec3 ink=mix(nardo*1.3,gold,smoothstep(.5,.12,r)*.75);
+float fade=.12+.88*smoothstep(.02,.62,uv.y);
+c=mix(c,ink,line*(.1+.22*major)*fade);
+float rw=fwidth(r);
+c=mix(c,gold,(1.-smoothstep(0.,rw*1.6,abs(r-.18)))*.55);
+c+=gold*(exp(-pow((r-.18)*16.,2.))*.06+exp(-r*r*9.)*.04);
+c*=1.-.06*smoothstep(.2,0.,r);
+c*=mix(.74,1.,smoothstep(0.,.6,uv.y));
+c+=(h(gl_FragCoord.xy+fract(T))-.5)*.016;
 gl_FragColor=vec4(c,1.);}`;
 
-export const SCALE = 0.55;
+export const SCALE = 0.75;
 export const MAX_DPR = 1.5;
 export const STILL_T = 14;
 
@@ -52,6 +68,8 @@ export function createPainter(
   nextFrame: (cb: () => void) => void,
   done: (p: Painter | null) => void,
 ) {
+  // Needed for fwidth(), which keeps the hairlines one pixel wide at any zoom.
+  gl.getExtension('OES_standard_derivatives');
   const compile = (type: number, source: string) => {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, source);
@@ -103,7 +121,7 @@ export const bufferSize = (cssW: number, cssH: number, dpr: number) => {
  * `running`, and draws one still frame when `still` is set.
  */
 export function createLoop(paint: Painter, schedule: (cb: (now: number) => void) => unknown) {
-  const ptr = { x: 0.45, y: 0.25, tx: 0.45, ty: 0.25 };
+  const ptr = { x: -0.35, y: 0.08, tx: -0.35, ty: 0.08 };
   const size = { w: 1, h: 1 };
   let running = false;
   let still = false;

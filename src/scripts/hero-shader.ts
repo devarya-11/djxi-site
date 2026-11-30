@@ -1,6 +1,6 @@
-// "Nardo paint" behind the hero. Rendered in a worker on an OffscreenCanvas
+// The contour field behind the hero. Rendered in a worker on an OffscreenCanvas
 // where the browser supports it, otherwise on the main thread. Renders at
-// 0.55 of CSS pixels (DPR capped at 1.5), pauses off screen or in a hidden
+// 0.75 of CSS pixels (DPR capped at 1.5), pauses off screen or in a hidden
 // tab, and draws one still frame for reduced motion or Save-Data. If WebGL is
 // missing, software-only, or fails to compile, the canvas is removed and the
 // CSS gradient behind it shows instead.

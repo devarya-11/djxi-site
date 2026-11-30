@@ -6,11 +6,18 @@
   color: var(--nardo-name);
   overflow: hidden;
   isolation: isolate;
-  /* Brushed gunmetal. The shader (hero-shader.ts) adds the grain and the
-     moving light; this is what shows before it starts, or without WebGL. */
+  /* The contour field (shader-core.ts) draws the lines and the pointer well;
+     this is what shows before it starts, or without WebGL: the same gold
+     eclipse ring, in the same place, on the same gunmetal. */
+  --halo-x: calc(50% + min(48svh, 50% - 14svh));
   background:
-    radial-gradient(90% 70% at 88% 8%, rgba(142, 146, 150, 0.42) 0%, transparent 60%),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    radial-gradient(
+      circle 19svh at var(--halo-x) 25%,
+      transparent 17.7svh,
+      rgba(212, 175, 55, 0.5) 18svh,
+      transparent 18.3svh
+    ),
+    radial-gradient(circle 40svh at var(--halo-x) 25%, rgba(110, 113, 116, 0.3), transparent 70%),
     linear-gradient(180deg, var(--gun) 0%, var(--gun-deep) 100%);
 }
 .hero-gl {
