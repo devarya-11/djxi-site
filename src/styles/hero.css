@@ -30,6 +30,8 @@
 }
 .name {
   font-weight: 900;
+  /* Unhinted glyphs, so width scales linearly with font size and the fit is exact on Linux too. */
+  text-rendering: geometricPrecision;
   margin: 0 0 clamp(20px, 3.5vh, 36px);
   text-shadow: 0 2px 40px rgba(10, 14, 18, 0.2);
 }
