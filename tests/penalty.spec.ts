@@ -47,8 +47,9 @@ test('drag shots and a keyboard shot update the scoreboard, and scores persist',
     await page.mouse.move(ball.x, ball.y + 100 * scale, { steps: 6 });
     await page.mouse.up();
     await expect.poll(() => score(page)).toEqual({ goals: shot, streak: shot, best: shot });
-    // Wait for the ball to come back to the spot.
-    await page.waitForTimeout(1500);
+    // Wait for the ball to come back to the spot. The reset counts frames,
+    // so on a slow machine it takes longer than any fixed wait.
+    await expect(canvas).toHaveAttribute('data-state', 'aim', { timeout: 10_000 });
   }
 
   await canvas.focus();

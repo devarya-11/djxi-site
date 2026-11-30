@@ -96,6 +96,7 @@ if (canvas && ctx) {
     // The keeper reads the shot about a third of the time.
     keeper.guess = Math.random() < 0.32;
     state = 'aim';
+    canvas!.dataset.state = state;
     kind = '';
   }
 
@@ -108,6 +109,7 @@ if (canvas && ctx) {
     // Above 85% power the shot can fly over, up to a 75% chance at full power.
     ball.climb = aim.power > 0.85 && Math.random() < ((aim.power - 0.85) / 0.15) * 0.75 ? 2.4 : 0;
     state = 'shoot';
+    canvas!.dataset.state = state;
     Sound.kick();
     if (keeper.guess) {
       const tt = (goal.y + goal.h - ball.y) / Math.max(1, Math.abs(ball.vy));
@@ -122,6 +124,7 @@ if (canvas && ctx) {
   function settle(k: Kind) {
     const still = reduceMotion();
     state = 'result';
+    canvas!.dataset.state = state;
     kind = k;
     timer = still ? 45 : 70;
     if (k === 'goal') {
