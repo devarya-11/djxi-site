@@ -130,7 +130,7 @@ Deploys run from GitHub Actions, after type-check, lint, build, Playwright and L
 4. In GitHub, open Settings, then Secrets and variables, then Actions, and add two secrets:
    - `CLOUDFLARE_API_TOKEN`: the token from step 3
    - `CLOUDFLARE_ACCOUNT_ID`: shown on the right of your Cloudflare dashboard home
-5. From then on, every pull request gets its own preview URL (listed in the run summary), and every push to `main` deploys production.
+5. From then on, every pull request gets its own preview URL (listed in the run summary), and every push to `main` deploys production. Manual runs from the Actions tab test only and never deploy, so to redeploy, push a commit.
 
 ## Connect your domain
 
