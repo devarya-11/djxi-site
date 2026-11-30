@@ -12,14 +12,14 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
     trace: 'retain-on-failure',
-    // Every test starts as a visitor who has already seen the tunnel
-    // walk-out today; tests/walkout.spec.ts clears this to test it.
+    // Every test skips the tunnel walk-out (djxi_intro=off);
+    // tests/walkout.spec.ts clears this to test it.
     storageState: {
       cookies: [],
       origins: [
         {
           origin: `http://localhost:${port}`,
-          localStorage: [{ name: 'djxi_intro', value: String(Date.now() + 30 * 864e5) }],
+          localStorage: [{ name: 'djxi_intro', value: 'off' }],
         },
       ],
     },

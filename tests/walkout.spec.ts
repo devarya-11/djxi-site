@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// A first-time visitor: nothing in storage.
+// A normal visitor: nothing in storage.
 test.use({ storageState: { cookies: [], origins: [] } });
 
 const overlay = (page: Page) => page.locator('#walkout');
@@ -22,19 +22,16 @@ test('a first visit plays the walk-out, then hands over to the hero', async ({ p
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
 });
 
-test('it only plays once a day', async ({ page }) => {
+test('it plays on every visit to the homepage, including from the DJXI mark', async ({ page }) => {
   await page.goto('/');
   await expect(overlay(page)).toBeVisible();
   await page.reload();
+  await expect(overlay(page)).toBeVisible();
+  await page.goto('/?nointro');
+  await page.goto('/about/');
   expect(await playing(page)).toBe(false);
-  await expect(overlay(page)).toBeHidden();
-});
-
-test('?intro replays it for a returning visitor', async ({ page }) => {
-  await page.goto('/');
-  await page.reload();
-  expect(await playing(page)).toBe(false);
-  await page.goto('/?intro');
+  await page.getByRole('link', { name: 'DJXI, home' }).click();
+  await expect(page).toHaveURL(/\/$/);
   await expect(overlay(page)).toBeVisible();
 });
 

@@ -10,8 +10,6 @@
 const INTRO_DONE = 'djxi:intro-done';
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const KEY = 'djxi_intro';
-
 const root = document.documentElement;
 const wrap = document.getElementById('walkout');
 const canvas = wrap?.querySelector('canvas');
@@ -84,11 +82,6 @@ const makeCrowd = () => {
 };
 
 if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !reduceMotion()) {
-  try {
-    localStorage.setItem(KEY, String(Date.now()));
-  } catch {
-    /* storage blocked: it plays again next time, which is fine */
-  }
   root.classList.add('walkout-lock');
   wrap.classList.add('live');
 

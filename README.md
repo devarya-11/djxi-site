@@ -45,7 +45,7 @@ The CSP and the security headers only apply to a production build, so check them
 - `src/content/` holds everything editable. Each file is validated with a zod schema at build time.
 - `src/pages/` has one page per nav tab: `/about/`, `/work/`, `/projects/`, `/play/` (Games), `/room/` and `/contact/`. The homepage is the entrance, the hero and a contents list linking to each page. `src/lib/pages.ts` sets the order, which the nav, the contents list, the footer and each page's "Next" link all follow. Games live at `/play/` because `/games/` holds the game builds and their own headers.
 - The homepage entrance is the tunnel walk-out: about four seconds, first person, out of the players' tunnel onto a floodlit pitch, ending in a floodlight flare that clears to the hero. `src/scripts/walkout.ts` draws it on a canvas, with no images or libraries.
-  - It plays on someone's first visit in a day. Add `?intro` to the address to see it again, or `?nointro` to skip it.
+  - It plays on every visit to the homepage, including a click on the DJXI mark. Add `?nointro` to the address to skip it.
   - It never plays with reduced motion, when arriving on a `#section` link, or on any page but the homepage.
   - Any key, click, tap or scroll skips it, and so does the Skip intro button.
   - It doesn't move the LCP: the lede and buttons fade in underneath from the first frame, and the canvas only starts drawing once that paint and the fonts are done. Until then the overlay shows a still CSS glow at the end of the tunnel. The name waits in its masks and rises as the flare clears.
@@ -61,7 +61,7 @@ The CSP and the security headers only apply to a production build, so check them
 
 The suite covers:
 
-- the walk-out (once a day, skipping, reduced motion, section links), each page and its nav marker, and the next-page links
+- the walk-out (every homepage visit, skipping, reduced motion, section links), each page and its nav marker, and the next-page links
 - hero fit
 - the ball and goal
 - nav and the mobile menu

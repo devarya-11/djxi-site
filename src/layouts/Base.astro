@@ -70,21 +70,20 @@ const image = ogImage ? new URL(ogImage, Astro.site).href : undefined;
       document.documentElement.classList.add('js');
     </script>
     {entrance && <script is:inline>
-      // Decide before first paint whether the walk-out plays: motion allowed,
-      // no #section in the address, and not already seen in the last day.
-      // ?intro replays it; ?nointro skips it.
+      // Decide before first paint whether the walk-out plays. It plays on
+      // every visit to the homepage (clicking DJXI included), unless motion
+      // is reduced, the address has a #section or ?nointro, or storage holds
+      // djxi_intro=off (the test suite sets that to skip it).
       (function () {
         const d = document.documentElement;
-        const q = location.search;
         try {
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          if (/[?&]nointro\b/.test(q) || (location.hash && location.hash !== '#top')) return;
-          const seen = +localStorage.getItem('djxi_intro') || 0;
-          if (/[?&]intro\b/.test(q) || Date.now() - seen > 864e5) d.classList.add('walkout-on');
+          if (/[?&]nointro\b/.test(location.search) || (location.hash && location.hash !== '#top')) return;
+          if (localStorage.getItem('djxi_intro') === 'off') return;
         } catch {
           // Storage blocked: play it; it's skippable.
-          d.classList.add('walkout-on');
         }
+        d.classList.add('walkout-on');
       })();
     </script>}
     {jsonLd.map((data) => (
