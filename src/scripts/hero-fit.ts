@@ -1,7 +1,7 @@
 // Size each line of the hero name so it exactly fills the content column,
 // capped so a line is never taller than 30% of the viewport. Font size and
-// rendered width scale together, so one read pass is enough: read every
-// width, then write every size. With JS off, the CSS clamp() sizes apply.
+// rendered width scale together, so a read pass then a write pass is nearly
+// exact; a second pass corrects hinting drift. With JS off, the CSS clamp() sizes apply.
 
 import { reduceMotion } from './motion';
 
@@ -23,10 +23,19 @@ if (hero && name) {
       width: spans[i]?.getBoundingClientRect().width ?? 0,
     }));
     // Write
-    lines.forEach((line, i) => {
-      const { size, width } = now[i]!;
-      if (width > 0) line.style.fontSize = `${Math.min((size * column) / width, cap)}px`;
-    });
+    const write = (sizes: { size: number; width: number }[]) =>
+      lines.forEach((line, i) => {
+        const { size, width } = sizes[i]!;
+        if (width > 0) line.style.fontSize = `${Math.min((size * column) / width, cap)}px`;
+      });
+    write(now);
+    // Hinting can make width drift a few pixels from linear on some systems
+    // (Linux CI does). One more read and write brings it back within a pixel.
+    const again = lines.map((line, i) => ({
+      size: parseFloat(getComputedStyle(line).fontSize),
+      width: spans[i]?.getBoundingClientRect().width ?? 0,
+    }));
+    if (again.some((a) => a.width > 0 && a.size < cap - 0.5 && Math.abs(a.width - column) > 1)) write(again);
   };
 
   // Start the entrance straight away, as the reference does. The first fit
