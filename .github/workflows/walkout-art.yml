@@ -6,6 +6,9 @@ name: Walk-out art
 on:
   workflow_dispatch:
     inputs:
+      set:
+        description: Prompt set (realistic or mood)
+        default: realistic
       model:
         description: Replicate model (owner/name)
         default: black-forest-labs/flux-1.1-pro
@@ -26,6 +29,7 @@ jobs:
         env:
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
           MODEL: ${{ inputs.model }}
+          SET: ${{ inputs.set }}
         run: node scripts/walkout-art.mjs
       - name: Push to the walkout-previews branch
         run: |
