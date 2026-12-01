@@ -1,6 +1,9 @@
 // The walk-out. First-person, out of the players' tunnel and onto a floodlit
-// pitch, then a floodlight flare that clears to the hero. Plain canvas 2D with
-// a tiny perspective projection, no libraries. The head script in Base.astro
+// pitch, then a floodlight flare that clears to the hero. Two photographs (a
+// tunnel and the stadium bowl, generated stills of a huge modern Madrid-style
+// stadium, in public/walkout/) carry it when they've loaded in time; otherwise
+// a drawn stadium plays: plain canvas 2D with a tiny perspective projection,
+// no libraries. The head script in Base.astro
 // decides whether it plays (first visit in a day, motion allowed, no #hash)
 // and adds html.walkout-on before first paint; this module runs the show and hands
 // over with a `djxi:intro-done` event, which hero-fit.ts waits for.
@@ -167,13 +170,13 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
 
   const GRASS_A: RGB = [52, 128, 62];
   const GRASS_B: RGB = [44, 112, 54];
-  const STAND: RGB = [16, 24, 36];
+  const STAND: RGB = [8, 16, 48];
 
   const stadium = (t: number, out: number) => {
     // Night sky, warming towards the floodlit bowl.
     const sky = ctx.createLinearGradient(0, 0, 0, Math.max(1, cy));
-    sky.addColorStop(0, '#04070d');
-    sky.addColorStop(1, '#0d2a4d');
+    sky.addColorStop(0, '#020617');
+    sky.addColorStop(1, '#0e1c54');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
@@ -195,7 +198,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       ctx.fillStyle = tiers;
       ctx.fillRect(l, top, r - l, bot - top);
       // Concourse band between the tiers, and the roof edge.
-      ctx.fillStyle = '#0a0f17';
+      ctx.fillStyle = '#050a24';
       ctx.fillRect(
         l,
         py(FLOOR + 12.5, FAR_STAND),
@@ -264,7 +267,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     // Floodlights along the far roof, and the haze they throw.
     ctx.globalCompositeOperation = 'lighter';
     const hazeY = py(FLOOR + 6, FAR_STAND);
-    glow(W / 2, hazeY, Math.max(W, H) * 0.7, 'rgba(120,160,210,A)', 0.16 + out * 0.08);
+    glow(W / 2, hazeY, Math.max(W, H) * 0.7, 'rgba(70,100,220,A)', 0.16 + out * 0.08);
     for (let i = -4; i <= 4; i++) {
       const x = px(i * 22, FAR_STAND);
       const y = py(roof + 0.8, FAR_STAND);
@@ -290,10 +293,10 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     ctx.globalCompositeOperation = 'source-over';
   };
 
-  const CONCRETE: RGB = [58, 66, 76];
-  const FLOOR_C: RGB = [34, 38, 44];
-  const LIGHT: RGB = [205, 235, 210];
-  const ROYAL: RGB = [0, 70, 140];
+  const CONCRETE: RGB = [34, 48, 96];
+  const FLOOR_C: RGB = [16, 24, 60];
+  const LIGHT: RGB = [200, 215, 255];
+  const ROYAL: RGB = [212, 175, 55];
 
   const tunnel = (walking: number) => {
     // How much of the pitch's light reaches a wall at depth z.
@@ -314,7 +317,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       side(HALF_W - 0.01, FLOOR, FLOOR + 0.18, z, z1, rgb(FLOOR_C, k * 0.6));
     }
     // Ribs every 2.5 m: the strongest cue that you're moving.
-    ctx.strokeStyle = 'rgba(8,11,15,.75)';
+    ctx.strokeStyle = 'rgba(4,8,30,.75)';
     for (let z = 2.5; z < TUNNEL; z += 2.5) {
       const dz = z - camZ;
       if (dz < NEAR) continue;
@@ -337,9 +340,9 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       const r = px(HALF_W, TUNNEL);
       const top = py(CEIL, TUNNEL);
       const bot = py(FLOOR, TUNNEL);
-      glow((l + r) / 2, (top + bot) / 2, (r - l) * 1.3, 'rgba(210,235,215,A)', 0.35);
+      glow((l + r) / 2, (top + bot) / 2, (r - l) * 1.3, 'rgba(205,218,255,A)', 0.35);
       const over = 0.5 * (1 - smooth(0.25, 0.95, walking));
-      ctx.fillStyle = `rgba(235,245,238,${over})`;
+      ctx.fillStyle = `rgba(230,236,255,${over})`;
       ctx.fillRect(l, top, r - l, bot - top);
     }
     ctx.globalCompositeOperation = 'source-over';
@@ -363,6 +366,49 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     };
     wrap.addEventListener('transitionend', clear, { once: true });
     setTimeout(clear, fast ? 500 : 1000);
+  };
+
+  // The photographs. Requested at once, at low priority, sized to the screen
+  // (a phone held upright needs the big ones, as it shows the middle of a
+  // 16:9 frame at full height). Browsers without AVIF, or a slow network,
+  // get the drawn stadium instead.
+  const big = Math.max(innerWidth, (innerHeight * 16) / 9) * Math.min(devicePixelRatio || 1, 2) > 1100;
+  const load = (name: string) => {
+    const img = new Image();
+    img.setAttribute('fetchpriority', 'low');
+    img.src = `/walkout/${name}${big ? '' : '-sm'}.avif`;
+    return img.decode().then(() => img);
+  };
+  let photos: { tunnel: HTMLImageElement; pitch: HTMLImageElement } | null = null;
+  const photosReady = Promise.all([load('tunnel'), load('pitch')])
+    .then(([tunnel, pitch]) => {
+      photos = { tunnel, pitch };
+    })
+    .catch(() => {});
+
+  // Where the tunnel's opening sits in its photo, as fractions of the image.
+  const OPENING = { x: 0.503, y: 0.502, w: 0.34 };
+  // Cover the screen with an image zoomed by s about (fx, fy), moved by the
+  // footstep bob, never showing its edges.
+  const cover = (img: HTMLImageElement, s: number, fx: number, fy: number, a: number) => {
+    const k = Math.max(W / img.naturalWidth, H / img.naturalHeight) * s;
+    const w = img.naturalWidth * k;
+    const h = img.naturalHeight * k;
+    const x = Math.min(0, Math.max(W - w, W / 2 - fx * w + camX * W * 0.4));
+    const y = Math.min(0, Math.max(H - h, H / 2 - fy * h + camY * H * 0.5));
+    ctx.globalAlpha = a;
+    ctx.drawImage(img, x, y, w, h);
+    ctx.globalAlpha = 1;
+  };
+  const shoot = (p: NonNullable<typeof photos>, walking: number) => {
+    // Down the tunnel: the opening grows as 1/distance, so the walk speeds
+    // up visually as you near it, and just fills the frame at the cut.
+    const u = Math.min(1, walking / 0.62);
+    cover(p.tunnel, 1 / (1 - u * (1 - OPENING.w * 0.95)), OPENING.x, OPENING.y, 1);
+    // Through it: the stadium photo matches the view in the opening, then
+    // keeps easing forward onto the grass.
+    const cut = smooth(0.5, 0.64, walking);
+    if (cut > 0) cover(p.pitch, 1 + 0.14 * smooth(0.5, 1, walking), 0.5, 0.55, cut);
   };
 
   // Frame pacing: start at half scale (the dark tunnel mouth hides it), and
@@ -397,8 +443,11 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     cx = W / 2;
     cy = H * (0.5 + 0.12 * out);
 
-    stadium(t, out);
-    if (camZ < TUNNEL - NEAR) tunnel(walking);
+    if (photos) shoot(photos, walking);
+    else {
+      stadium(t, out);
+      if (camZ < TUNNEL - NEAR) tunnel(walking);
+    }
 
     // The floodlight flare at the end.
     flare.style.opacity = String(smooth(FLARE_IN, FLARE_PEAK, t));
@@ -429,6 +478,8 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
   const go = () => {
     if (started) return;
     started = true;
+    // Photos cost one drawImage a frame, so they can run at full resolution.
+    if (photos) quality = 1;
     size();
     crowd = makeCrowd();
     wrap.classList.add('drawing');
@@ -438,7 +489,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     if (document.readyState === 'complete') resolve();
     else addEventListener('load', () => resolve(), { once: true });
   });
-  void Promise.all([loaded, document.fonts?.ready]).then(() =>
+  void Promise.all([loaded, document.fonts?.ready, photosReady]).then(() =>
     requestAnimationFrame(() => requestAnimationFrame(go)),
   );
   setTimeout(go, 2000);

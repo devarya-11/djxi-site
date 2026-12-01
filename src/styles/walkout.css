@@ -17,7 +17,7 @@ html.walkout-on .walkout {
       transparent 100%
     ),
     radial-gradient(38% 34% at 50% 48%, rgba(140, 165, 158, 0.25), transparent 75%),
-    linear-gradient(180deg, #0b0e11, #050608 40%, #0d1013);
+    linear-gradient(180deg, #060c2a, #030617 40%, #081236);
   transition: opacity 0.8s ease;
 }
 html.walkout-on .walkout-skip {
@@ -53,8 +53,8 @@ html.walkout-lock {
   inset: 0;
   opacity: 0;
   background:
-    radial-gradient(60% 50% at 50% 38%, #fff 0%, rgba(255, 255, 255, 0.85) 45%, transparent 100%),
-    linear-gradient(180deg, #f4f6f8, #b9bdc1);
+    radial-gradient(60% 50% at 50% 38%, #fff 0%, rgba(255, 255, 255, 0.8) 40%, transparent 100%),
+    linear-gradient(180deg, #c9d4f5, #0e1c54);
 }
 html.walkout-on .walkout.out {
   opacity: 0;

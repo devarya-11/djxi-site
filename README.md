@@ -48,7 +48,8 @@ The CSP and the security headers only apply to a production build, so check them
   - It plays on every visit to the homepage, including a click on the DJXI mark. Add `?nointro` to the address to skip it.
   - It never plays with reduced motion, when arriving on a `#section` link, or on any page but the homepage.
   - Any key, click, tap or scroll skips it, and so does the Skip intro button.
-  - It doesn't move the LCP: the canvas only starts drawing once the page has loaded and the fonts are ready. Until then the overlay shows a still CSS glow at the end of the tunnel. The name waits in its masks and rises as the flare clears.
+  - It doesn't move the LCP: the canvas only starts drawing once the page has loaded and the fonts are ready.
+  - It's photographic: two generated stills (`public/walkout/tunnel*.avif` and `pitch*.avif`, about 80 KB for the big pair, 30 KB for the small) zoom and cross-fade along the same camera path. They come from `scripts/walkout-art.mjs`, run by the manual **Walk-out art** workflow with the `REPLICATE_API_TOKEN` secret. Without AVIF, or if the photos aren't in by the start, the drawn stadium plays instead. Until then the overlay shows a still CSS glow at the end of the tunnel. The name waits in its masks and rises as the flare clears.
 - `src/components/` holds one Astro component per section. Games live in `src/components/games/<id>/`.
 - `src/scripts/` holds the small client modules: name fit, ball and goal, shader (in a Web Worker), tabs, hosted games, penalty game, dialogs, project filter and nav.
 - `src/styles/` holds the design tokens, fonts and base styles.
