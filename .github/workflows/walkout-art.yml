@@ -1,0 +1,38 @@
+name: Walk-out art
+
+# Run by hand from the Actions tab. Generates candidate tunnel stills with
+# Replicate (key in the REPLICATE_API_TOKEN repository secret) and pushes them
+# to the walkout-previews branch. Nothing here touches main or the live site.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Replicate model (owner/name)
+        default: black-forest-labs/flux-1.1-pro
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate stills
+        env:
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          MODEL: ${{ inputs.model }}
+        run: node scripts/walkout-art.mjs
+      - name: Push to the walkout-previews branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan walkout-previews
+          git rm -rq --cached .
+          git add previews/walkout
+          git commit -qm "Walk-out art previews (run ${{ github.run_id }})"
+          git push -fq origin walkout-previews
