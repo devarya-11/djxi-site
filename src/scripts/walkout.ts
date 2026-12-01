@@ -1,9 +1,6 @@
 // The walk-out. First-person, out of the players' tunnel and onto a floodlit
-// pitch, then a floodlight flare that clears to the hero. Two photographs (a
-// tunnel and the stadium bowl, generated stills of a huge modern Madrid-style
-// stadium, in public/walkout/) carry it when they've loaded in time; otherwise
-// a drawn stadium plays: plain canvas 2D with a tiny perspective projection,
-// no libraries. The head script in Base.astro
+// pitch, then a floodlight flare that clears to the hero. Plain canvas 2D with
+// a tiny perspective projection, no libraries. The head script in Base.astro
 // decides whether it plays (first visit in a day, motion allowed, no #hash)
 // and adds html.walkout-on before first paint; this module runs the show and hands
 // over with a `djxi:intro-done` event, which hero-fit.ts waits for.
@@ -35,11 +32,11 @@ const SIDE_STAND = 64;
 const NEAR = 0.2;
 
 // Timeline, in seconds.
-const WALK = 3.4;
+const WALK = 3.9;
 const Z_START = 0.2;
 const Z_END = TUNNEL + 7;
-const FLARE_IN = 2.85;
-const FLARE_PEAK = 3.4;
+const FLARE_IN = 3.3;
+const FLARE_PEAK = 3.9;
 
 const smooth = (a: number, b: number, t: number) => {
   const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -84,6 +81,18 @@ const makeCrowd = () => {
   return { buckets, all: buckets.flat() };
 };
 
+// Dust in the tunnel air, fixed in the world so it drifts past as you walk.
+const makeDust = () => {
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  return Array.from({ length: 70 }, () => ({
+    x: (rand() - 0.5) * 3.6,
+    y: -1.5 + rand() * 2.6,
+    z: 0.6 + rand() * 10,
+    p: rand() * 6.28,
+  }));
+};
+
 if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !reduceMotion()) {
   root.classList.add('walkout-lock');
   wrap.classList.add('live');
@@ -98,6 +107,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
   let camY = 0;
   let camZ = Z_START;
   let crowd: ReturnType<typeof makeCrowd>;
+  const dust = makeDust();
 
   // Render scale. Canvas raster is most of the cost, so on a device that
   // can't keep up the stadium drops to fewer pixels; the scene is soft and
@@ -114,6 +124,27 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     f = Math.max(W * 0.55, H * 0.62);
   };
   addEventListener('resize', size);
+
+  // The lens vignette, rebuilt only when the size changes.
+  let vig: CanvasGradient | null = null;
+  let vigFor = '';
+  const vignette = () => {
+    const key = `${W}x${H}`;
+    if (!vig || vigFor !== key) {
+      vigFor = key;
+      vig = ctx.createRadialGradient(
+        W / 2,
+        H / 2,
+        Math.min(W, H) * 0.35,
+        W / 2,
+        H / 2,
+        Math.hypot(W, H) * 0.6,
+      );
+      vig.addColorStop(0, 'rgba(2,6,23,0)');
+      vig.addColorStop(1, 'rgba(2,6,23,.55)');
+    }
+    return vig;
+  };
 
   const px = (x: number, z: number) => cx + (f * (x - camX)) / (z - camZ);
   const py = (y: number, z: number) => cy - (f * (y - camY)) / (z - camZ);
@@ -286,6 +317,14 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       ctx.lineTo(px(i * 16 + 9, TOUCHLINE + 30), gy);
       ctx.lineTo(px(i * 16 - 9, TOUCHLINE + 30), gy);
       ctx.fill();
+      // An anamorphic streak through each lamp, like a camera lens sees it.
+      const sw = (f * 13) / dz;
+      const streak = ctx.createLinearGradient(x - sw, 0, x + sw, 0);
+      streak.addColorStop(0, 'rgba(150,180,255,0)');
+      streak.addColorStop(0.5, `rgba(200,215,255,${0.32 * pulse})`);
+      streak.addColorStop(1, 'rgba(150,180,255,0)');
+      ctx.fillStyle = streak;
+      ctx.fillRect(x - sw, y - 1, sw * 2, 2);
       ctx.fillStyle = '#ffffff';
       const s = Math.max(2, (f * 1.4) / dz);
       ctx.fillRect(x - s, y - s / 3, s * 2, s / 1.5);
@@ -341,10 +380,33 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       const top = py(CEIL, TUNNEL);
       const bot = py(FLOOR, TUNNEL);
       glow((l + r) / 2, (top + bot) / 2, (r - l) * 1.3, 'rgba(205,218,255,A)', 0.35);
-      const over = 0.5 * (1 - smooth(0.25, 0.95, walking));
+      // The polished floor mirrors the bright mouth back towards you.
+      const shine = ctx.createLinearGradient(0, bot, 0, H);
+      shine.addColorStop(0, 'rgba(205,218,255,.28)');
+      shine.addColorStop(1, 'rgba(205,218,255,0)');
+      ctx.fillStyle = shine;
+      ctx.beginPath();
+      ctx.moveTo(l + (r - l) * 0.18, bot);
+      ctx.lineTo(r - (r - l) * 0.18, bot);
+      ctx.lineTo(W / 2 + (r - l) * 1.6, H);
+      ctx.lineTo(W / 2 - (r - l) * 1.6, H);
+      ctx.fill();
+      const over = 0.28 * (1 - smooth(0.2, 0.8, walking));
       ctx.fillStyle = `rgba(230,236,255,${over})`;
       ctx.fillRect(l, top, r - l, bot - top);
     }
+    // Dust motes catching the light, brighter nearer the mouth.
+    ctx.fillStyle = 'rgba(215,225,255,1)';
+    for (const d of dust) {
+      const dz = d.z - camZ;
+      if (dz < NEAR + 0.2 || d.z > TUNNEL) continue;
+      const x = px(d.x + Math.sin(d.p + camZ * 0.7) * 0.05, d.z);
+      const y = py(d.y + Math.sin(d.p * 2 + camZ) * 0.04, d.z);
+      const sz = Math.min(3, (f * 0.012) / dz);
+      ctx.globalAlpha = Math.min(0.7, 0.15 + 0.6 * lit(d.z) - 0.3);
+      ctx.fillRect(x, y, sz, sz);
+    }
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
   };
 
@@ -366,49 +428,6 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     };
     wrap.addEventListener('transitionend', clear, { once: true });
     setTimeout(clear, fast ? 500 : 1000);
-  };
-
-  // The photographs. Requested at once, at low priority, sized to the screen
-  // (a phone held upright needs the big ones, as it shows the middle of a
-  // 16:9 frame at full height). Browsers without AVIF, or a slow network,
-  // get the drawn stadium instead.
-  const big = Math.max(innerWidth, (innerHeight * 16) / 9) * Math.min(devicePixelRatio || 1, 2) > 1100;
-  const load = (name: string) => {
-    const img = new Image();
-    img.setAttribute('fetchpriority', 'low');
-    img.src = `/walkout/${name}${big ? '' : '-sm'}.avif`;
-    return img.decode().then(() => img);
-  };
-  let photos: { tunnel: HTMLImageElement; pitch: HTMLImageElement } | null = null;
-  const photosReady = Promise.all([load('tunnel'), load('pitch')])
-    .then(([tunnel, pitch]) => {
-      photos = { tunnel, pitch };
-    })
-    .catch(() => {});
-
-  // Where the tunnel's opening sits in its photo, as fractions of the image.
-  const OPENING = { x: 0.503, y: 0.502, w: 0.34 };
-  // Cover the screen with an image zoomed by s about (fx, fy), moved by the
-  // footstep bob, never showing its edges.
-  const cover = (img: HTMLImageElement, s: number, fx: number, fy: number, a: number) => {
-    const k = Math.max(W / img.naturalWidth, H / img.naturalHeight) * s;
-    const w = img.naturalWidth * k;
-    const h = img.naturalHeight * k;
-    const x = Math.min(0, Math.max(W - w, W / 2 - fx * w + camX * W * 0.4));
-    const y = Math.min(0, Math.max(H - h, H / 2 - fy * h + camY * H * 0.5));
-    ctx.globalAlpha = a;
-    ctx.drawImage(img, x, y, w, h);
-    ctx.globalAlpha = 1;
-  };
-  const shoot = (p: NonNullable<typeof photos>, walking: number) => {
-    // Down the tunnel: the opening grows as 1/distance, so the walk speeds
-    // up visually as you near it, and just fills the frame at the cut.
-    const u = Math.min(1, walking / 0.62);
-    cover(p.tunnel, 1 / (1 - u * (1 - OPENING.w * 0.95)), OPENING.x, OPENING.y, 1);
-    // Through it: the stadium photo matches the view in the opening, then
-    // keeps easing forward onto the grass.
-    const cut = smooth(0.5, 0.64, walking);
-    if (cut > 0) cover(p.pitch, 1 + 0.14 * smooth(0.5, 1, walking), 0.5, 0.55, cut);
   };
 
   // Frame pacing: start at half scale (the dark tunnel mouth hides it), and
@@ -440,14 +459,30 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     camX = Math.sin(t * Math.PI * 1.05) * 0.05 * step;
     const out = smooth(TUNNEL - 0.5, TUNNEL + 5, camZ);
     // Look up a little at the stands once you're on the grass.
-    cx = W / 2;
+    // Once out, a slow look round the stands.
+    cx = W / 2 + Math.sin(out * Math.PI * 0.85) * W * 0.05;
     cy = H * (0.5 + 0.12 * out);
 
-    if (photos) shoot(photos, walking);
-    else {
-      stadium(t, out);
-      if (camZ < TUNNEL - NEAR) tunnel(walking);
+    // A slight handheld roll with each step, about a pivot below the eyes.
+    const roll = Math.sin(t * Math.PI * 1.05) * 0.006 * step;
+    ctx.save();
+    ctx.translate(W / 2, H * 0.8);
+    ctx.rotate(roll);
+    ctx.scale(1.03, 1.03);
+    ctx.translate(-W / 2, -H * 0.8);
+    stadium(t, out);
+    if (camZ < TUNNEL - NEAR) tunnel(walking);
+    ctx.restore();
+
+    // Your eyes adjusting: a soft bloom as you cross from the dark tunnel
+    // into the floodlights, then the lens vignette.
+    const bloom = Math.exp(-Math.pow((camZ - TUNNEL) / 1.4, 2)) * 0.2;
+    if (bloom > 0.01) {
+      ctx.fillStyle = `rgba(205,218,255,${bloom})`;
+      ctx.fillRect(0, 0, W, H);
     }
+    ctx.fillStyle = vignette();
+    ctx.fillRect(0, 0, W, H);
 
     // The floodlight flare at the end.
     flare.style.opacity = String(smooth(FLARE_IN, FLARE_PEAK, t));
@@ -478,8 +513,6 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
   const go = () => {
     if (started) return;
     started = true;
-    // Photos cost one drawImage a frame, so they can run at full resolution.
-    if (photos) quality = 1;
     size();
     crowd = makeCrowd();
     wrap.classList.add('drawing');
@@ -489,7 +522,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     if (document.readyState === 'complete') resolve();
     else addEventListener('load', () => resolve(), { once: true });
   });
-  void Promise.all([loaded, document.fonts?.ready, photosReady]).then(() =>
+  void Promise.all([loaded, document.fonts?.ready]).then(() =>
     requestAnimationFrame(() => requestAnimationFrame(go)),
   );
   setTimeout(go, 2000);
