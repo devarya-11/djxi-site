@@ -8,7 +8,7 @@
   isolation: isolate;
   /* The contour field (shader-core.ts) draws the lines and the pointer well;
      this is what shows before it starts, or without WebGL: the same gold
-     eclipse ring, in the same place, on the same gunmetal. */
+     eclipse ring, in the same place, on the same royal blue. */
   --halo-x: calc(50% + min(48svh, 50% - 14svh));
   background:
     radial-gradient(
@@ -18,7 +18,7 @@
       transparent 18.3svh
     ),
     radial-gradient(circle 40svh at var(--halo-x) 25%, rgba(110, 113, 116, 0.3), transparent 70%),
-    linear-gradient(180deg, var(--gun) 0%, var(--gun-deep) 100%);
+    linear-gradient(180deg, #0e1c54 0%, #050a24 100%);
 }
 .hero-gl {
   position: absolute;

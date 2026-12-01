@@ -99,7 +99,7 @@ Measured with Lighthouse on the mobile preset (simulated slow 4G, mid-tier CPU) 
 
 What keeps these numbers down:
 
-- **The hero is the name alone**, in nardo grey on gunmetal. The contour-field shader (shader-core.ts) draws hairline contour lines around a gold eclipse ring, and the pointer pulls them into rings. The CSS behind it draws the same ring as the fallback. It renders at 0.75 of CSS pixels and pauses off screen.
+- **The hero is the name alone**, in nardo grey on royal blue. The contour-field shader (shader-core.ts) draws hairline contour lines around a gold eclipse ring, and the pointer pulls them into rings. The CSS behind it draws the same ring as the fallback. It renders at 0.75 of CSS pixels and pauses off screen.
 - **First load fetches two small Archivo files:** a 52 KB core subset with the characters the copy uses, and a 1.7 KB file holding only ₹. `pnpm fonts` rebuilds both from the Fontsource files. The full Fontsource files stay declared as fallbacks, so any other character still renders in Archivo; it just costs the bigger download when it first appears.
 - **Newsreader waits:** the poster card labels switch to it once the card fan nears the viewport.
 - **The shader runs in a Web Worker** and starts after the page has loaded.

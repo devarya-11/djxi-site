@@ -1,6 +1,6 @@
 // "Contour field" shader, shared by the worker and the main-thread fallback.
 // Hairline contour lines, like a topographic map, drawn through a slowly
-// drifting noise field in nardo on gunmetal. They wrap around a gold eclipse
+// drifting noise field in pale blue on deep Real Madrid royal blue. They wrap around a gold eclipse
 // halo top right, and the pointer is a gravity well that pulls the lines into
 // rings around it. Every fifth line is a little brighter, as on a survey map.
 // The lines fade out low down so the name reads.
@@ -21,7 +21,7 @@ return v;}
 void main(){
 vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
 vec2 H=vec2(min(.48,.5*R.x/R.y-.14),.25);
-vec3 gun=vec3(.157,.196,.227),deep=vec3(.094,.122,.149),nardo=vec3(.431,.443,.455),gold=vec3(.831,.686,.216);
+vec3 gun=vec3(.055,.11,.33),deep=vec3(.02,.04,.14),nardo=vec3(.431,.443,.455),gold=vec3(.831,.686,.216);
 float r=length(p-H);
 vec3 c=mix(deep,gun,smoothstep(-.1,.95,uv.y));
 c+=nardo*.16*smoothstep(1.1,0.,r);
@@ -30,7 +30,7 @@ float w=fwidth(v);
 float d=abs(fract(v+.5)-.5);
 float line=1.-smoothstep(0.,w*1.25,d);
 float major=1.-step(.5,mod(floor(v+.5),5.));
-vec3 ink=mix(nardo*1.3,gold,smoothstep(.5,.12,r)*.75);
+vec3 ink=mix(vec3(.5,.58,.85),gold,smoothstep(.5,.12,r)*.75);
 float fade=.12+.88*smoothstep(.02,.62,uv.y);
 c=mix(c,ink,line*(.1+.22*major)*fade);
 float rw=fwidth(r);
