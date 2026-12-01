@@ -51,6 +51,28 @@ const sets = {
         'a sweeping curved steel roof with a continuous ring of white LED floodlights, perfectly striped green grass, the sky deep royal blue',
     },
   },
+  // Third pass: a matched pair for the walk-out. Both look straight ahead
+  // from eye height, so the tunnel's opening lines up with the pitch shot.
+  // Modelled on a huge modern Madrid stadium (steep white-seated stands,
+  // retractable roof, a 360-degree video ring), with nothing identifying.
+  pair: {
+    base:
+      'ultra realistic photograph, full-frame camera, 24mm lens, eye height, symmetrical one-point perspective, ' +
+      'looking straight ahead, night match atmosphere, deep royal blue night tones with white floodlight, ' +
+      'realistic materials and crowd, no text, no logos, no crests, no badges, no words on any screen or board, 16:9',
+    seeds: [3, 17, 52, 88],
+    prompts: {
+      tunnel:
+        "the players' tunnel of an enormous modern football stadium seen from inside, empty, clean white walls with " +
+        'dark royal blue padded panels and a thin gold trim line, glossy floor reflecting the light, ' +
+        'at the far end a bright rectangular opening framing the floodlit green pitch and the steep packed stand opposite',
+      pitch:
+        'standing on the touchline at the halfway line of an enormous modern football stadium, looking straight across the ' +
+        'completely empty pitch at the far stand, nobody on the grass, very steep four-tier stands full of fans, white seats, ' +
+        'a closed retractable roof with a continuous ring of white floodlights and a 360-degree video ring glowing plain royal blue, ' +
+        'striped grass, faint haze in the floodlights',
+    },
+  },
 };
 const { base, seeds, prompts } = sets[SET];
 

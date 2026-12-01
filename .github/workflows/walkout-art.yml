@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: Prompt set (realistic or mood)
+        description: Prompt set (pair, realistic or mood)
         default: realistic
       model:
         description: Replicate model (owner/name)
