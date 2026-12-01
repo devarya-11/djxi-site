@@ -46,15 +46,15 @@ html.walkout-lock {
 .walkout.drawing canvas {
   opacity: 1;
 }
-/* The floodlight flare it clears through. Ends on the hero's own grey so the
-   hand-over has no seam. */
+/* The floodlight flare it clears through: warm gold, ending on the hero's
+   royal blue so the hand-over has no seam. */
 .walkout-flare {
   position: absolute;
   inset: 0;
   opacity: 0;
   background:
-    radial-gradient(60% 50% at 50% 38%, #fff 0%, rgba(255, 255, 255, 0.8) 40%, transparent 100%),
-    linear-gradient(180deg, #c9d4f5, #0e1c54);
+    radial-gradient(60% 50% at 50% 38%, #fff6e0 0%, rgba(240, 214, 140, 0.8) 40%, transparent 100%),
+    linear-gradient(180deg, #e8c977, #0e1c54);
 }
 html.walkout-on .walkout.out {
   opacity: 0;

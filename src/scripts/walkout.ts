@@ -304,12 +304,12 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       const y = py(roof + 0.8, FAR_STAND);
       const dz = FAR_STAND - camZ;
       const pulse = 0.9 + 0.1 * Math.sin(t * 9 + i);
-      glow(x, y, (f * 9) / dz, 'rgba(235,242,255,A)', 0.5 * pulse);
+      glow(x, y, (f * 9) / dz, 'rgba(255,232,175,A)', 0.5 * pulse);
       // A faint beam down onto the grass.
       const gy = py(FLOOR, TOUCHLINE + 30);
       const beam = ctx.createLinearGradient(0, y, 0, gy);
-      beam.addColorStop(0, 'rgba(220,232,255,.10)');
-      beam.addColorStop(1, 'rgba(220,232,255,0)');
+      beam.addColorStop(0, 'rgba(255,225,160,.10)');
+      beam.addColorStop(1, 'rgba(255,225,160,0)');
       ctx.fillStyle = beam;
       ctx.beginPath();
       ctx.moveTo(x - 2, y);
@@ -320,9 +320,9 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       // An anamorphic streak through each lamp, like a camera lens sees it.
       const sw = (f * 13) / dz;
       const streak = ctx.createLinearGradient(x - sw, 0, x + sw, 0);
-      streak.addColorStop(0, 'rgba(150,180,255,0)');
-      streak.addColorStop(0.5, `rgba(200,215,255,${0.32 * pulse})`);
-      streak.addColorStop(1, 'rgba(150,180,255,0)');
+      streak.addColorStop(0, 'rgba(255,200,120,0)');
+      streak.addColorStop(0.5, `rgba(255,225,160,${0.32 * pulse})`);
+      streak.addColorStop(1, 'rgba(255,200,120,0)');
       ctx.fillStyle = streak;
       ctx.fillRect(x - sw, y - 1, sw * 2, 2);
       ctx.fillStyle = '#ffffff';
@@ -334,7 +334,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
 
   const CONCRETE: RGB = [34, 48, 96];
   const FLOOR_C: RGB = [16, 24, 60];
-  const LIGHT: RGB = [200, 215, 255];
+  const LIGHT: RGB = [255, 214, 140];
   const ROYAL: RGB = [212, 175, 55];
 
   const tunnel = (walking: number) => {
@@ -368,9 +368,9 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     for (let z = 1.25; z < TUNNEL - 0.5; z += 2.5) {
       const dz = z - camZ;
       if (dz < NEAR + 0.4) continue;
-      flat(CEIL - 0.02, -0.45, 0.45, z - 0.5, z + 0.5, 'rgba(225,238,255,.95)');
-      glow(px(0, z), py(CEIL, z), (f * 1.1) / dz, 'rgba(200,220,255,A)', 0.22);
-      glow(px(0, z), py(FLOOR, z), (f * 1.6) / dz, 'rgba(190,210,240,A)', 0.07);
+      flat(CEIL - 0.02, -0.45, 0.45, z - 0.5, z + 0.5, 'rgba(255,230,180,.95)');
+      glow(px(0, z), py(CEIL, z), (f * 1.1) / dz, 'rgba(255,210,140,A)', 0.22);
+      glow(px(0, z), py(FLOOR, z), (f * 1.6) / dz, 'rgba(240,200,130,A)', 0.07);
     }
     // The mouth: overexposed while your eyes are still in the dark.
     const mz = TUNNEL - camZ;
@@ -379,11 +379,11 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       const r = px(HALF_W, TUNNEL);
       const top = py(CEIL, TUNNEL);
       const bot = py(FLOOR, TUNNEL);
-      glow((l + r) / 2, (top + bot) / 2, (r - l) * 1.3, 'rgba(205,218,255,A)', 0.35);
+      glow((l + r) / 2, (top + bot) / 2, (r - l) * 1.3, 'rgba(255,220,150,A)', 0.35);
       // The polished floor mirrors the bright mouth back towards you.
       const shine = ctx.createLinearGradient(0, bot, 0, H);
-      shine.addColorStop(0, 'rgba(205,218,255,.28)');
-      shine.addColorStop(1, 'rgba(205,218,255,0)');
+      shine.addColorStop(0, 'rgba(255,220,150,.28)');
+      shine.addColorStop(1, 'rgba(255,220,150,0)');
       ctx.fillStyle = shine;
       ctx.beginPath();
       ctx.moveTo(l + (r - l) * 0.18, bot);
@@ -392,11 +392,11 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
       ctx.lineTo(W / 2 - (r - l) * 1.6, H);
       ctx.fill();
       const over = 0.28 * (1 - smooth(0.2, 0.8, walking));
-      ctx.fillStyle = `rgba(230,236,255,${over})`;
+      ctx.fillStyle = `rgba(255,236,200,${over})`;
       ctx.fillRect(l, top, r - l, bot - top);
     }
     // Dust motes catching the light, brighter nearer the mouth.
-    ctx.fillStyle = 'rgba(215,225,255,1)';
+    ctx.fillStyle = 'rgba(255,228,170,1)';
     for (const d of dust) {
       const dz = d.z - camZ;
       if (dz < NEAR + 0.2 || d.z > TUNNEL) continue;
@@ -478,7 +478,7 @@ if (wrap && canvas && ctx && flare && root.classList.contains('walkout-on') && !
     // into the floodlights, then the lens vignette.
     const bloom = Math.exp(-Math.pow((camZ - TUNNEL) / 1.4, 2)) * 0.2;
     if (bloom > 0.01) {
-      ctx.fillStyle = `rgba(205,218,255,${bloom})`;
+      ctx.fillStyle = `rgba(255,220,150,${bloom})`;
       ctx.fillRect(0, 0, W, H);
     }
     ctx.fillStyle = vignette();
