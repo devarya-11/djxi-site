@@ -222,3 +222,12 @@
     animation: none;
   }
 }
+
+/* GEV score under each name on the Room pitch (from DJ's gev-room.js). */
+.player .gev-xi {
+  display: block;
+  font-style: normal;
+  color: var(--gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

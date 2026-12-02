@@ -62,34 +62,39 @@ test('the RSS feed lists published posts only', async ({ request }) => {
   for (const title of drafts) expect(xml).not.toContain(title);
 });
 
-test('the XI pitch and channel card render from site.json', async ({ page }) => {
-  await page.goto('/room/');
-  await expect(page.locator('.pitch .player')).toHaveCount(11);
-  const named = site.bestXI.players.filter((p) => p.name);
-  await expect(page.locator('.pitch .player span')).toHaveCount(named.length);
-  if (named.length) {
-    await expect(page.locator('.xi figcaption')).toContainText(`Formation ${site.bestXI.formation}.`);
-    await expect(page.locator('.xi h2')).toHaveText(site.bestXI.title ?? 'My XI');
-  } else {
-    await expect(page.locator('.xi figcaption')).toHaveText('Picks coming soon.');
-  }
-  // The dugout and the bench show under the pitch once they're set.
-  const staff = page.locator('.xi-staff');
-  if (site.bestXI.coach) await expect(staff).toContainText(site.bestXI.coach);
-  if (site.bestXI.assistant) await expect(staff).toContainText(site.bestXI.assistant);
-  for (const sub of site.bestXI.subs ?? []) await expect(staff).toContainText(sub);
-  const masala = page.getByRole('complementary', {
-    name: 'Real Madrid Masala channel',
+// With JavaScript on, gev-room.js swaps in the XI picked by GEV (tests/gev.spec.ts),
+// so the site.json XI is checked as it's built into the page.
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the XI pitch and channel card render from site.json', async ({ page }) => {
+    await page.goto('/room/');
+    await expect(page.locator('.pitch .player')).toHaveCount(11);
+    const named = site.bestXI.players.filter((p) => p.name);
+    await expect(page.locator('.pitch .player span')).toHaveCount(named.length);
+    if (named.length) {
+      await expect(page.locator('.xi figcaption')).toContainText(`Formation ${site.bestXI.formation}.`);
+      await expect(page.locator('.xi h2')).toHaveText(site.bestXI.title ?? 'My XI');
+    } else {
+      await expect(page.locator('.xi figcaption')).toHaveText('Picks coming soon.');
+    }
+    // The dugout and the bench show under the pitch once they're set.
+    const staff = page.locator('.xi-staff');
+    if (site.bestXI.coach) await expect(staff).toContainText(site.bestXI.coach);
+    if (site.bestXI.assistant) await expect(staff).toContainText(site.bestXI.assistant);
+    for (const sub of site.bestXI.subs ?? []) await expect(staff).toContainText(sub);
+    const masala = page.getByRole('complementary', {
+      name: 'Real Madrid Masala channel',
+    });
+    await expect(masala).toContainText('My unofficial channel of short videos on Real Madrid');
+    // The Watch button shows only when site.json has a channel URL.
+    if (site.channel.url) {
+      const watch = masala.getByRole('link', { name: /Watch the channel/ });
+      await expect(watch).toHaveAttribute('href', site.channel.url);
+      await expect(watch).toHaveAttribute('target', '_blank');
+    } else {
+      await expect(masala.getByRole('link')).toHaveCount(0);
+    }
   });
-  await expect(masala).toContainText('My unofficial channel of short videos on Real Madrid');
-  // The Watch button shows only when site.json has a channel URL.
-  if (site.channel.url) {
-    const watch = masala.getByRole('link', { name: /Watch the channel/ });
-    await expect(watch).toHaveAttribute('href', site.channel.url);
-    await expect(watch).toHaveAttribute('target', '_blank');
-  } else {
-    await expect(masala.getByRole('link')).toHaveCount(0);
-  }
 });
 
 test('the sports tech lab lists each idea with a demo slot or video', async ({ page }) => {

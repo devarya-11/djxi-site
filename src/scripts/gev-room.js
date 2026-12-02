@@ -1,8 +1,8 @@
-/* GEV posts for the Sports tech lab on /room/.
+/* GEV posts for the Sports tech lab on /room/, and the Room's XI picked by GEV.
    SportsLab.astro holds the #gev-posts box and imports this script; the
    styles live in src/styles/gev.css (the CSP blocks injected <style> tags).
-   To refresh the live ranking, replace public/gev-live.json only. If it
-   can't be loaded, the copy below is shown. */
+   To refresh the live ranking and the XI, replace public/gev-live.json only.
+   If it can't be loaded, the copy below is shown. */
 import { showDialog } from './dialog';
 
 (function () {
@@ -340,7 +340,147 @@ import { showDialog } from './dialog';
     open(b.dataset.gevOpen, b);
   });
 
+  /* ---------- best XI by GEV: the formation is whichever lets the best players play ---------- */
+  let xiSquad = [
+    ['Thibaut Courtois', 1.49, ['GK'], 'C'],
+    ['Andriy Lunin', 0.54, ['GK'], 'C'],
+    ['Ibrahima Konaté', 5.87, ['CB'], 'R'],
+    ['Dean Huijsen', 5.18, ['CB'], 'L'],
+    ['Antonio Rüdiger', 3.68, ['CB'], 'L'],
+    ['Éder Militão', 0.67, ['CB'], 'R'],
+    ['Marc Cucurella', 5.94, ['FB'], 'L'],
+    ['Álvaro Carreras', 1.95, ['FB'], 'L'],
+    ['Denzel Dumfries', 3.35, ['FB'], 'R'],
+    ['Trent Alexander-Arnold', 3.02, ['FB'], 'R'],
+    ['Federico Valverde', 7.29, ['DM', 'FB'], 'R'],
+    ['Bernardo Silva', 3.84, ['DM'], 'C'],
+    ['Eduardo Camavinga', 3.62, ['DM'], 'C'],
+    ['Aurélien Tchouaméni', 1.75, ['DM'], 'C'],
+    ['Jude Bellingham', 13.25, ['AM'], 'C'],
+    ['Arda Güler', 10.78, ['W'], 'R'],
+    ['Yan Diomande', 6.58, ['W'], 'LR'],
+    ['Vinícius Júnior', 3.09, ['W'], 'L'],
+    ['Brahim Díaz', 1.95, ['W'], 'R'],
+    ['Kylian Mbappé', 12.53, ['ST'], 'C'],
+    ['Carlos Espí', 2.54, ['ST'], 'C'],
+    ['Endrick', 1.08, ['ST', 'W'], 'C'],
+  ];
+  // Rule: the best player is always in; then the best keeper, 3 defenders, 3 midfielders and 3 forwards;
+  // the best player joins his own line, which sets the formation.
+  const GROUP = { GK: 'GK', CB: 'DEF', FB: 'DEF', DM: 'MID', CM: 'MID', AM: 'MID', W: 'FWD', ST: 'FWD' };
+  function pickXI(squad) {
+    const ps = squad
+      .map(([name, gev, roles, side]) => ({
+        name,
+        gev: +gev,
+        role: roles[0],
+        roles,
+        side,
+        g: GROUP[roles[0]] || 'MID',
+      }))
+      .sort((a, b) => b.gev - a.gev);
+    const outfield = ps.filter((p) => p.g !== 'GK');
+    if (!outfield.length) return null;
+    const star = outfield[0];
+    const take = (g, n) => ps.filter((p) => p.g === g && p !== star).slice(0, n);
+    const gk = take('GK', 1),
+      lines = { DEF: take('DEF', 3), MID: take('MID', 3), FWD: take('FWD', 3) };
+    if (!gk.length || lines.DEF.length < 3 || lines.MID.length < 3 || lines.FWD.length < 3) return null;
+    lines[star.g].push(star);
+    const shifted = [];
+    // a picked midfielder who also plays full-back fills an empty flank in the back line (e.g. Valverde at RB)
+    for (const sd of ['R', 'L']) {
+      if (lines.DEF.some((p) => p.role === 'FB' && p.side.includes(sd))) continue;
+      const flex = lines.MID.filter((p) => p !== star && p.roles.includes('FB') && p.side.includes(sd)).sort(
+        (a, b) => b.gev - a.gev,
+      )[0];
+      if (flex && lines.MID.length > 2) {
+        lines.MID.splice(lines.MID.indexOf(flex), 1);
+        lines.DEF.push(Object.assign({}, flex, { role: 'FB', side: sd }));
+        shifted.push(`${flex.name} moves to ${sd === 'R' ? 'right' : 'left'}-back`);
+      }
+    }
+    const wide = (p) => p.role === 'FB' || p.role === 'W';
+    const sideKey = (p) =>
+      p.side[0] === 'L' ? (wide(p) ? 0 : 1) : p.side[0] === 'R' ? (wide(p) ? 4 : 3) : 2;
+    const order = (arr) => arr.slice().sort((a, b) => sideKey(a) - sideKey(b) || b.gev - a.gev);
+    const spread = (arr, y, lo = 15, hi = 85) =>
+      order(arr).map((p, i, A) => ({ p, x: A.length === 1 ? 50 : lo + ((hi - lo) * i) / (A.length - 1), y }));
+    const label = (p) =>
+      p.role === 'FB'
+        ? p.side[0] === 'L'
+          ? 'LB'
+          : 'RB'
+        : p.role === 'W'
+          ? p.side[0] === 'L'
+            ? 'LW'
+            : 'RW'
+          : p.role;
+    const hasAM = lines.MID.some((p) => p.role === 'AM') && lines.MID.some((p) => p.role !== 'AM');
+    const Y = hasAM ? { gk: 91, def: 71, mid: 51, am: 31, fwd: 11 } : { gk: 91, def: 69, mid: 44, fwd: 16 };
+    const placed = [{ p: gk[0], x: 50, y: Y.gk }];
+    placed.push(...spread(lines.DEF, Y.def, lines.DEF.length > 3 ? 12 : 22, lines.DEF.length > 3 ? 88 : 78));
+    const am = lines.MID.filter((p) => p.role === 'AM'),
+      deep = lines.MID.filter((p) => p.role !== 'AM');
+    const parts = [lines.DEF.length];
+    if (am.length && deep.length) {
+      placed.push(
+        ...spread(deep, Y.mid, deep.length > 3 ? 12 : 22, deep.length > 3 ? 88 : 78),
+        ...spread(am, Y.am, 35, 65),
+      );
+      parts.push(deep.length, am.length);
+    } else {
+      placed.push(
+        ...spread(lines.MID, Y.mid, lines.MID.length > 3 ? 12 : 22, lines.MID.length > 3 ? 88 : 78),
+      );
+      parts.push(lines.MID.length);
+    }
+    placed.push(...spread(lines.FWD, Y.fwd, lines.FWD.length > 3 ? 12 : 20, lines.FWD.length > 3 ? 88 : 80));
+    parts.push(lines.FWD.length);
+    const players = placed.map(({ p, x, y }) => ({
+      pos: label(p),
+      x: Math.round(x),
+      y,
+      name: p.name,
+      gev: p.gev,
+    }));
+    return {
+      formation: parts.join('-'),
+      players,
+      star,
+      shifted,
+      total: players.reduce((s, p) => s + p.gev, 0),
+    };
+  }
+  function renderXI() {
+    const pitch = document.getElementById('pitch');
+    if (!pitch) return;
+    const xi = pickXI(xiSquad);
+    if (!xi) return;
+    pitch.querySelectorAll('.player').forEach((n) => n.remove());
+    xi.players.forEach((pl) =>
+      pitch.insertAdjacentHTML(
+        'beforeend',
+        `<div class="player" style="left:${+pl.x}%;top:${+pl.y}%"><b>${esc(pl.pos)}</b><span>${esc(pl.name.split(' ').slice(-1)[0])}<em class="gev-xi">${fmt(pl.gev)}</em></span></div>`,
+      ),
+    );
+    const form = document.getElementById('xiForm');
+    if (form) form.textContent = xi.formation;
+    pitch.setAttribute('aria-label', `Pitch showing a ${xi.formation} formation`);
+    const head = pitch.closest('.xi');
+    const h = head && head.querySelector('.xi-head h2, .xi-head h3');
+    if (h) h.textContent = 'My XI, picked by GEV';
+    // The dream XI's manager and subs don't belong under the GEV XI.
+    const staff = head && head.querySelector('.xi-staff');
+    if (staff) staff.hidden = true;
+    const cap = document.getElementById('xiCap');
+    const grp = { DEF: 'defender', MID: 'midfielder', FWD: 'forward' }[xi.star.g];
+    if (cap)
+      cap.textContent = `${xi.star.name} has the highest GEV in the squad (${fmt(xi.star.gev)}), so he starts. Then the best keeper, three defenders, three midfielders and three forwards by GEV. He's the extra ${grp}${xi.shifted.length ? ', ' + xi.shifted.join(', ') : ''}, which makes it ${xi.formation}: ${fmt(xi.total)} GEV in total. Updated ${dateLabel(live.updated)}.`;
+  }
+
   renderCards();
+  renderXI();
 
   /* ---------- live data ---------- */
   const valid = (d) =>
@@ -355,10 +495,25 @@ import { showDialog } from './dialog';
     fetch('/gev-live.json', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (valid(d)) {
-          live = Object.assign({ season: live.season, minMinutes: live.minMinutes }, d);
-          renderCards();
+        if (!valid(d)) return;
+        live = Object.assign({ season: live.season, minMinutes: live.minMinutes }, d);
+        renderCards();
+        const sq = d.xi && d.xi.squad;
+        if (
+          Array.isArray(sq) &&
+          sq.length >= 11 &&
+          sq.every(
+            (r) =>
+              Array.isArray(r) &&
+              typeof r[0] === 'string' &&
+              Number.isFinite(+r[1]) &&
+              Array.isArray(r[2]) &&
+              typeof r[3] === 'string',
+          )
+        ) {
+          xiSquad = sq.map((r) => [r[0], +r[1], r[2], r[3]]);
         }
+        renderXI();
       })
       .catch(() => {});
   }

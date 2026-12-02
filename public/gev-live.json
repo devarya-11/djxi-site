@@ -203,5 +203,31 @@
       "matches": 21,
       "rating": 7.01
     }
-  ]
+  ],
+  "xi": {
+    "squad": [
+      ["Thibaut Courtois", 1.49, ["GK"], "C"],
+      ["Andriy Lunin", 0.54, ["GK"], "C"],
+      ["Ibrahima Konaté", 5.87, ["CB"], "R"],
+      ["Dean Huijsen", 5.18, ["CB"], "L"],
+      ["Antonio Rüdiger", 3.68, ["CB"], "L"],
+      ["Éder Militão", 0.67, ["CB"], "R"],
+      ["Marc Cucurella", 5.94, ["FB"], "L"],
+      ["Álvaro Carreras", 1.95, ["FB"], "L"],
+      ["Denzel Dumfries", 3.35, ["FB"], "R"],
+      ["Trent Alexander-Arnold", 3.02, ["FB"], "R"],
+      ["Federico Valverde", 7.29, ["DM", "FB"], "R"],
+      ["Bernardo Silva", 3.84, ["DM"], "C"],
+      ["Eduardo Camavinga", 3.62, ["DM"], "C"],
+      ["Aurélien Tchouaméni", 1.75, ["DM"], "C"],
+      ["Jude Bellingham", 13.25, ["AM"], "C"],
+      ["Arda Güler", 10.78, ["W"], "R"],
+      ["Yan Diomande", 6.58, ["W"], "LR"],
+      ["Vinícius Júnior", 3.09, ["W"], "L"],
+      ["Brahim Díaz", 1.95, ["W"], "R"],
+      ["Kylian Mbappé", 12.53, ["ST"], "C"],
+      ["Carlos Espí", 2.54, ["ST"], "C"],
+      ["Endrick", 1.08, ["ST", "W"], "C"]
+    ]
+  }
 }

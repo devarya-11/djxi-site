@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 test('GEV posts render in the Sports tech lab and open in the reader', async ({ page }) => {
   const errors: string[] = [];
@@ -47,4 +48,25 @@ test('the live GEV ranking comes from gev-live.json', async ({ page }) => {
   await page.goto('/room/');
   const lead = page.locator('#gev-posts .post.lead');
   await expect(lead).toContainText('Test Player leads on 20.0 GEV in 25 matches. Updated 9 Dec 2026.');
+});
+
+test('the Room XI is picked by GEV', async ({ page }) => {
+  await page.goto('/room/');
+  const xi = page.locator('.xi');
+  await expect(xi.locator('h2')).toHaveText('My XI, picked by GEV');
+  await expect(xi.locator('.pitch .player')).toHaveCount(11);
+  await expect(xi.locator('.pitch .gev-xi')).toHaveCount(11);
+  await expect(xi.locator('#xiForm')).toHaveText(/^\d(-\d)+$/);
+  await expect(xi.locator('#xiCap')).toContainText('Jude Bellingham has the highest GEV in the squad');
+  await expect(xi.locator('.xi-staff')).toBeHidden();
+  const form = await xi.locator('#xiForm').textContent();
+  await expect(xi.locator('.pitch')).toHaveAttribute('aria-label', `Pitch showing a ${form} formation`);
+});
+
+test('the Room XI comes from the squad in gev-live.json', async ({ page }) => {
+  const live = JSON.parse(readFileSync('public/gev-live.json', 'utf8'));
+  live.xi.squad[0] = ['Test Keeper', 99, ['GK'], 'C'];
+  await page.route('**/gev-live.json', (route) => route.fulfill({ json: live }));
+  await page.goto('/room/');
+  await expect(page.locator('.pitch .player', { hasText: 'Keeper' })).toContainText('99.0');
 });

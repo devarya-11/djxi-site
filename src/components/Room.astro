@@ -40,9 +40,9 @@ const hasPicks = xi.players.some((p) => p.name);
       <figure class="xi">
         <div class="xi-head">
           <h2>{xi.title}</h2>
-          <span>{xi.formation}</span>
+          <span id="xiForm">{xi.formation}</span>
         </div>
-        <div class="pitch" role="img" aria-label={`Pitch showing a ${xi.formation} formation`}>
+        <div class="pitch" id="pitch" role="img" aria-label={`Pitch showing a ${xi.formation} formation`}>
           <i class="mid"></i>
           <i class="circ"></i>
           <i class="box-t"></i>
@@ -76,7 +76,7 @@ const hasPicks = xi.players.some((p) => p.name);
             )}
           </dl>
         )}
-        <figcaption>
+        <figcaption id="xiCap">
           {hasPicks ? (
             <>
               Formation {xi.formation}.{' '}
