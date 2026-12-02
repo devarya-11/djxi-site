@@ -1,11 +1,7 @@
 import { test, expect } from '@playwright/test';
 import site from '../src/content/site.json' with { type: 'json' };
 
-const drafts = [
-  'My Real Madrid best XI for 2026/27',
-  'The double-pivot question',
-  'Why the press starts up front',
-];
+const drafts = ['The double-pivot question', 'Why the press starts up front'];
 
 test('drafts show as Coming soon and are not links', async ({ page }) => {
   await page.goto('/room/');
@@ -111,4 +107,13 @@ test('the sports tech lab lists each idea with a demo slot or video', async ({ p
   // Nothing in a card spills past its edge.
   const over = await ideas.evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth).length);
   expect(over).toBe(0);
+});
+
+test('the all-time XI post shows the dream XI from site.json', async ({ page }) => {
+  await page.goto('/room/my-all-time-real-madrid-best-xi/');
+  const xi = page.locator('.post-article .xi');
+  await expect(xi.locator('.pitch .player')).toHaveCount(11);
+  await expect(xi.locator('h2')).toHaveText(site.bestXI.title ?? 'My XI');
+  if (site.bestXI.coach) await expect(xi.locator('.xi-staff')).toContainText(site.bestXI.coach);
+  await expect(page.locator('#pitch')).toHaveCount(0);
 });

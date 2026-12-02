@@ -1,11 +1,11 @@
 ---
 import PageTitle from './PageTitle.astro';
+import XiPitch from './XiPitch.astro';
 import { getPosts } from '../lib/posts';
 import { site } from '../lib/site';
 
 const posts = await getPosts();
-const { bestXI: xi, channel } = site;
-const hasPicks = xi.players.some((p) => p.name);
+const { channel } = site;
 ---
 
 <section id="room" class="sec sec-deep room" aria-labelledby="h-room">
@@ -37,58 +37,7 @@ const hasPicks = xi.players.some((p) => p.name);
           </article>
         ))}
       </div>
-      <figure class="xi">
-        <div class="xi-head">
-          <h2>{xi.title}</h2>
-          <span id="xiForm">{xi.formation}</span>
-        </div>
-        <div class="pitch" id="pitch" role="img" aria-label={`Pitch showing a ${xi.formation} formation`}>
-          <i class="mid"></i>
-          <i class="circ"></i>
-          <i class="box-t"></i>
-          <i class="box-b"></i>
-          {xi.players.map((pl) => (
-            <div class="player" style={`left:${pl.x}%;top:${pl.y}%`}>
-              <b>{pl.pos}</b>
-              {pl.name && <span>{pl.name}</span>}
-            </div>
-          ))}
-        </div>
-        {(xi.coach || xi.assistant || xi.subs.length > 0) && (
-          <dl class="xi-staff">
-            {xi.coach && (
-              <div>
-                <dt>Manager</dt>
-                <dd>{xi.coach}</dd>
-              </div>
-            )}
-            {xi.assistant && (
-              <div>
-                <dt>Assistant</dt>
-                <dd>{xi.assistant}</dd>
-              </div>
-            )}
-            {xi.subs.length > 0 && (
-              <div>
-                <dt>Subs</dt>
-                <dd>{xi.subs.join(', ')}</dd>
-              </div>
-            )}
-          </dl>
-        )}
-        <figcaption id="xiCap">
-          {hasPicks ? (
-            <>
-              Formation {xi.formation}.{' '}
-              <span class="sr">
-                {xi.players.map((p) => `${p.pos} ${p.name || 'to be picked'}`).join(', ')}.
-              </span>
-            </>
-          ) : (
-            'Picks coming soon.'
-          )}
-        </figcaption>
-      </figure>
+      <XiPitch ids />
     </div>
     <aside class="masala" aria-label={`${channel.name} channel`}>
       <div>
@@ -188,118 +137,6 @@ const hasPicks = xi.players.some((p) => p.name);
     text-decoration: underline;
     text-decoration-color: var(--gold);
     text-underline-offset: 4px;
-  }
-  .xi {
-    margin: 0;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(0, 0, 0, 0.18);
-  }
-  .xi-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    padding: 16px 18px;
-  }
-  .xi-head h2 {
-    font-size: 1.125rem;
-    font-weight: 750;
-  }
-  .xi-head span {
-    color: var(--gold);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-  .pitch {
-    position: relative;
-    aspect-ratio: 1;
-    background: repeating-linear-gradient(180deg, #14281d 0 10%, #173021 10% 20%);
-  }
-  .pitch i {
-    position: absolute;
-    border: 1.5px solid rgba(255, 255, 255, 0.16);
-  }
-  .pitch .mid {
-    left: 0;
-    right: 0;
-    top: 50%;
-    border-width: 1.5px 0 0;
-  }
-  .pitch .circ {
-    left: 50%;
-    top: 50%;
-    width: 26%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-  .pitch .box-t {
-    left: 24%;
-    right: 24%;
-    top: 0;
-    height: 15%;
-    border-top: 0;
-  }
-  .pitch .box-b {
-    left: 24%;
-    right: 24%;
-    bottom: 0;
-    height: 15%;
-    border-bottom: 0;
-  }
-  .player {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    display: grid;
-    justify-items: center;
-    gap: 4px;
-    width: 68px;
-    text-align: center;
-  }
-  .player b {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #fff;
-    border: 2px solid var(--gold);
-    display: grid;
-    place-items: center;
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--gun-deep);
-  }
-  .player span {
-    font-size: 0.75rem;
-    color: #fff;
-    line-height: 1.2;
-  }
-  .xi-staff {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: 10px 18px;
-    margin: 0;
-    padding: 14px 18px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .xi-staff dt {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-  .xi-staff dd {
-    margin: 2px 0 0;
-    color: #fff;
-    font-size: 0.9375rem;
-  }
-  .xi figcaption {
-    padding: 12px 18px;
-    color: var(--nardo-dim);
-    font-size: 0.875rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
   .masala {
     margin-top: 24px;

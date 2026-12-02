@@ -1,0 +1,70 @@
+---
+// The XI pitch from site.json: on the Room page (where gev-room.js swaps in
+// the XI picked by GEV, using the ids) and in the all-time XI post.
+import { site } from '../lib/site';
+import '../styles/xi.css';
+
+interface Props {
+  ids?: boolean;
+  class?: string;
+}
+const { ids = false, class: className } = Astro.props;
+const xi = site.bestXI;
+const hasPicks = xi.players.some((p) => p.name);
+---
+
+<figure class:list={['xi', className]}>
+  <div class="xi-head">
+    <h2>{xi.title}</h2>
+    <span id={ids ? 'xiForm' : undefined}>{xi.formation}</span>
+  </div>
+  <div
+    class="pitch"
+    id={ids ? 'pitch' : undefined}
+    role="img"
+    aria-label={`Pitch showing a ${xi.formation} formation`}
+  >
+    <i class="mid"></i>
+    <i class="circ"></i>
+    <i class="box-t"></i>
+    <i class="box-b"></i>
+    {xi.players.map((pl) => (
+      <div class="player" style={`left:${pl.x}%;top:${pl.y}%`}>
+        <b>{pl.pos}</b>
+        {pl.name && <span>{pl.name}</span>}
+      </div>
+    ))}
+  </div>
+  {(xi.coach || xi.assistant || xi.subs.length > 0) && (
+    <dl class="xi-staff">
+      {xi.coach && (
+        <div>
+          <dt>Manager</dt>
+          <dd>{xi.coach}</dd>
+        </div>
+      )}
+      {xi.assistant && (
+        <div>
+          <dt>Assistant</dt>
+          <dd>{xi.assistant}</dd>
+        </div>
+      )}
+      {xi.subs.length > 0 && (
+        <div>
+          <dt>Subs</dt>
+          <dd>{xi.subs.join(', ')}</dd>
+        </div>
+      )}
+    </dl>
+  )}
+  <figcaption id={ids ? 'xiCap' : undefined}>
+    {hasPicks ? (
+      <>
+        Formation {xi.formation}.{' '}
+        <span class="sr">{xi.players.map((p) => `${p.pos} ${p.name || 'to be picked'}`).join(', ')}.</span>
+      </>
+    ) : (
+      'Picks coming soon.'
+    )}
+  </figcaption>
+</figure>
