@@ -1,5 +1,6 @@
 ---
 import { lab } from '../lib/lab';
+import '../styles/gev.css';
 ---
 
 <section id="lab" class="sec sec-gun lab" aria-labelledby="h-lab">
@@ -10,6 +11,7 @@ import { lab } from '../lib/lab';
       </h2>
       <p class="intro">{lab.intro}</p>
     </div>
+    <div class="posts gev-posts" id="gev-posts" aria-label="GEV, Goal-Equivalent Value"></div>
     <ol class="ideas" role="list">
       {lab.ideas.map((idea, i) => (
         <li class:list={['idea', { 'idea-lead': i === 0 }]} id={idea.id}>
@@ -69,6 +71,10 @@ import { lab } from '../lib/lab';
     </ol>
   </div>
 </section>
+
+<script>
+  import '../scripts/gev-room.js';
+</script>
 
 <style is:global>
   .lab {

@@ -1,0 +1,207 @@
+{
+  "updated": "2026-12-02",
+  "season": "2026–27",
+  "minMinutes": 600,
+  "rows": [
+    {
+      "name": "Lamine Yamal",
+      "club": "Barcelona",
+      "pos": "Winger",
+      "gev": 15.4,
+      "matches": 23,
+      "rating": 8.58
+    },
+    {
+      "name": "Jeffrey De Lange",
+      "club": "Marseille",
+      "pos": "Goalkeeper",
+      "gev": 14.3,
+      "matches": 17,
+      "rating": 7.55
+    },
+    {
+      "name": "Jude Bellingham",
+      "club": "Real Madrid",
+      "pos": "Attacking mid",
+      "gev": 13.3,
+      "matches": 25,
+      "rating": 8
+    },
+    {
+      "name": "Erling Haaland",
+      "club": "Manchester City",
+      "pos": "Striker",
+      "gev": 12.8,
+      "matches": 22,
+      "rating": 7.76
+    },
+    {
+      "name": "Álvaro Vallés",
+      "club": "Real Betis",
+      "pos": "Goalkeeper",
+      "gev": 12.8,
+      "matches": 19,
+      "rating": 7.4
+    },
+    {
+      "name": "Kylian Mbappé",
+      "club": "Real Madrid",
+      "pos": "Striker",
+      "gev": 12.5,
+      "matches": 21,
+      "rating": 8.3
+    },
+    {
+      "name": "Michael Olise",
+      "club": "Bayern",
+      "pos": "Winger",
+      "gev": 11.7,
+      "matches": 19,
+      "rating": 8.24
+    },
+    {
+      "name": "Raphinha",
+      "club": "Barcelona",
+      "pos": "Striker",
+      "gev": 11.5,
+      "matches": 20,
+      "rating": 8.11
+    },
+    {
+      "name": "Arda Güler",
+      "club": "Real Madrid",
+      "pos": "Winger",
+      "gev": 10.8,
+      "matches": 22,
+      "rating": 8.04
+    },
+    {
+      "name": "Donyell Malen",
+      "club": "Roma",
+      "pos": "Striker",
+      "gev": 10.5,
+      "matches": 19,
+      "rating": 7.97
+    },
+    {
+      "name": "Dayot Upamecano",
+      "club": "Bayern",
+      "pos": "Centre-back",
+      "gev": 10.2,
+      "matches": 18,
+      "rating": 7.7
+    },
+    {
+      "name": "Gabriel",
+      "club": "Arsenal",
+      "pos": "Centre-back",
+      "gev": 9.8,
+      "matches": 21,
+      "rating": 7.19
+    },
+    {
+      "name": "Nikola Krstović",
+      "club": "Atalanta",
+      "pos": "Striker",
+      "gev": 9.5,
+      "matches": 21,
+      "rating": 7.37
+    },
+    {
+      "name": "Nico Paz",
+      "club": "Como",
+      "pos": "Attacking mid",
+      "gev": 9.3,
+      "matches": 22,
+      "rating": 8.08
+    },
+    {
+      "name": "Lukáš Horníček",
+      "club": "Newcastle United",
+      "pos": "Goalkeeper",
+      "gev": 9.3,
+      "matches": 14,
+      "rating": 7.12
+    },
+    {
+      "name": "Martin Ødegaard",
+      "club": "Arsenal",
+      "pos": "Attacking mid",
+      "gev": 9.2,
+      "matches": 23,
+      "rating": 7.66
+    },
+    {
+      "name": "Lukáš Hrádecký",
+      "club": "Monaco",
+      "pos": "Goalkeeper",
+      "gev": 9.2,
+      "matches": 20,
+      "rating": 7.19
+    },
+    {
+      "name": "Maximilian Mittelstädt",
+      "club": "VfB Stuttgart",
+      "pos": "Full-back",
+      "gev": 9.2,
+      "matches": 17,
+      "rating": 7.81
+    },
+    {
+      "name": "Jacobo Ramón",
+      "club": "Como",
+      "pos": "Centre-back",
+      "gev": 9.1,
+      "matches": 18,
+      "rating": 7.68
+    },
+    {
+      "name": "Florian Wirtz",
+      "club": "Liverpool",
+      "pos": "Attacking mid",
+      "gev": 9.1,
+      "matches": 22,
+      "rating": 7.82
+    },
+    {
+      "name": "Antonio Nusa",
+      "club": "RB Leipzig",
+      "pos": "Winger",
+      "gev": 8.9,
+      "matches": 22,
+      "rating": 7.76
+    },
+    {
+      "name": "Mario Hermoso",
+      "club": "Roma",
+      "pos": "Centre-back",
+      "gev": 8.7,
+      "matches": 17,
+      "rating": 7.58
+    },
+    {
+      "name": "Bart Verbruggen",
+      "club": "Brighton",
+      "pos": "Goalkeeper",
+      "gev": 8.7,
+      "matches": 21,
+      "rating": 7.17
+    },
+    {
+      "name": "Bruno Fernandes",
+      "club": "Manchester United",
+      "pos": "Attacking mid",
+      "gev": 8.6,
+      "matches": 21,
+      "rating": 7.8
+    },
+    {
+      "name": "Willi Orbán",
+      "club": "RB Leipzig",
+      "pos": "Centre-back",
+      "gev": 8.5,
+      "matches": 21,
+      "rating": 7.01
+    }
+  ]
+}

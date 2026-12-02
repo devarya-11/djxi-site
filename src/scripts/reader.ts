@@ -30,6 +30,7 @@ if (reader && body && pageLink && typeof reader.showModal === 'function') {
 
     const href = link.href;
     pageLink.href = href;
+    pageLink.hidden = false; // GEV posts hide it
     reader.setAttribute('aria-label', link.textContent?.trim() || 'Real Madrid Room post');
     body.replaceChildren(note('Loading…'));
     body.setAttribute('aria-busy', 'true');

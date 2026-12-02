@@ -58,6 +58,11 @@ dialog::backdrop {
   }
 }
 
+/* base.css zeroes every margin, which pins dialogs to the top left. */
+.sheet,
+.reader {
+  margin: auto;
+}
 .sheet {
   width: min(100vw - 32px, 1100px);
   height: min(100dvh - 32px, 900px);
